@@ -224,8 +224,8 @@ for (let c = 0; c < GH_COLS; c++) {
                                   />
                                 )
                               )}
-                              <h4>{track.title}</h4>
-                              <p>{track.description}</p>
+                              {track.title && <h4>{track.title}</h4>}
+                              {track.description && <p>{track.description}</p>}
                             </div>
                           ))}
                         </div>

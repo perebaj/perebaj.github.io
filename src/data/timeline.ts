@@ -23,8 +23,8 @@ export interface TimelineVideo {
 }
 
 export interface ResearchTrack {
-  title: string;
-  description: string;
+  title?: string;
+  description?: string;
   art?: 'network' | 'retina' | 'legal' | 'bert' | 'crawler' | 'analytics' | 'github';
 }
 
@@ -368,9 +368,6 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
     ],
     researchTracks: [
       {
-        title: 'GitHub Contributions · 700-Commit Peak Day',
-        description:
-          'Every single day filled green — shipping nonstop in Go and Rust, with one darkest-green peak day hitting 700 commits.',
         art: 'github'
       }
     ],

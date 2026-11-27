@@ -528,6 +528,11 @@ body {
   overflow-x: auto;
 }
 
+.gh-graph:last-child {
+  margin-bottom: -14px;
+  border-bottom: 0;
+}
+
 .gh-graph svg {
   display: block;
   width: 100%;
