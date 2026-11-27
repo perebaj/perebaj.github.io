@@ -88,8 +88,8 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
     title: 'Technical Computing & Science Olympiads',
     location: 'Brazil',
     paragraphs: [
-      'During high school I took a technical course in computing, turning curiosity from the repair bench into a solid practical foundation in programming, networks, and systems.',
-      'Since 8th grade I spent years competing in math, physics, and astronomy olympiads — participating in OBM, OBMEP, OBF, and OBA, earning at least an honorable mention in all of them along with several medals, plus a Bronze Medal at the OIMSF (Olimpíada Internacional Matemática sem Fronteiras / Mathématiques sans Frontières). Those competitions shaped how I approach hard problems.'
+      'I attended a technical high school — regular classes in the morning and technical school at night, where I chose hardware and programming. It turned my curiosity from the repair bench into a solid practical foundation in code, circuits, and networks.',
+      'Since 8th grade I spent years competing in math, physics, and astronomy olympiads — participating in OBM, OBMEP, OBF, and OBA, earning at least an honorable mention in all of them along with several medals, plus a Bronze Medal at the OIMSF (Mathématiques sans Frontières). Those competitions shaped how I approach hard problems.'
     ],
     links: [
       {
