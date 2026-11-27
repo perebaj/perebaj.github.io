@@ -93,7 +93,7 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
     ],
     links: [
       {
-        label: 'OBM · Matemática',
+        label: 'OBM · Mathematics',
         href: 'https://www.obm.org.br/',
         external: true
       },
@@ -103,17 +103,17 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
         external: true
       },
       {
-        label: 'OBF · Física',
+        label: 'OBF · Physics',
         href: 'https://www1.fisica.org.br/olimpiada/2026/',
         external: true
       },
       {
-        label: 'OBA · Astronomia',
+        label: 'OBA · Astronomy',
         href: 'https://www.oba.org.br/',
         external: true
       },
       {
-        label: 'OIMSF · Matemática sem Fronteiras',
+        label: 'OIMSF · Mathématiques sans Frontières',
         href: 'https://www.matematicasemfronteiras.org/',
         external: true
       }
