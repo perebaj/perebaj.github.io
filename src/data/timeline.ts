@@ -373,7 +373,7 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
       {
         title: 'Real-Time Telemetry Auditor',
         description:
-          'Auditing live OpenTelemetry streams in real time — catching PII leaks, orphaned spans, and high-cardinality explosions in bounded memory.',
+          'Auditing live OpenTelemetry streams in real time — catching PII leaks, orphaned spans, and high-cardinality explosions, and fixing them right at the source in your code by feeding AI real context from your telemetry.',
         art: 'telemetry-auditor'
       }
     ],
