@@ -157,6 +157,13 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
         caption: 'Acceptance day at UFSCar with mom, dad, and my brother.',
         bbox: { x: 32.0, y: 32.0, w: 29.0, h: 66.0, label: 'jojo 0.99' }
       }
+    ],
+    links: [
+      {
+        label: 'PATOS · patos.dev',
+        href: 'https://patos.dev/',
+        external: true
+      }
     ]
   },
   {
