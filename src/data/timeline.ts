@@ -161,7 +161,7 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
       {
         src: '/timeline/ufscar-day1.jpg',
         alt: 'Jonathan with his parents and brother on his first day at UFSCar with ENC painted on his forehead',
-        caption: 'Acceptance day at UFSCar with mom, dad, and my brother — ENC painted on the forehead.'
+        caption: 'Acceptance day at UFSCar with mom, dad, and my brother.'
       }
     ]
   },
