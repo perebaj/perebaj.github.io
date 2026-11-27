@@ -25,7 +25,7 @@ export interface TimelineVideo {
 export interface ResearchTrack {
   title: string;
   description: string;
-  art?: 'network' | 'retina' | 'legal';
+  art?: 'network' | 'retina' | 'legal' | 'bert' | 'crawler' | 'analytics';
 }
 
 export interface TimelineLink {
@@ -197,7 +197,27 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
     location: 'Palo Alto, CA (remote)',
     paragraphs: [
       'Joined Birdie from the very beginning and stayed for 3+ years — through the company’s $7M Seed round — growing from Software Engineer Intern to Partner (with some stocks).',
-      'Started building and monitoring web-scraping architectures, moved to large-scale data pipelines, and grew into designing event-driven microservices and REST APIs in Go and Python, managing Kubernetes clusters, CI pipelines, and integrated metrics and alerting across GCP and Azure.'
+      'Started building and monitoring web-scraping architectures, moved to large-scale data pipelines and early BERT-based sentiment analysis, and grew into designing event-driven microservices and REST APIs in Go and Python, managing Kubernetes clusters, CI pipelines, and integrated metrics and alerting across GCP and Azure.'
+    ],
+    researchTracks: [
+      {
+        title: 'BERT Sentiment Analysis',
+        description:
+          'Ran early BERT NLP models for sentiment analysis on customer reviews — turning unstructured feedback into structured product intelligence.',
+        art: 'bert'
+      },
+      {
+        title: 'Web Crawling at Scale',
+        description:
+          'Built and monitored distributed web-scraping architectures collecting reviews and market data continuously across the web.',
+        art: 'crawler'
+      },
+      {
+        title: 'Data Pipelines & Analytics',
+        description:
+          'Designed high-volume data pipelines, event-driven microservices, and analytics APIs in Go and Python across GCP and Azure.',
+        art: 'analytics'
+      }
     ],
     photos: [
       {

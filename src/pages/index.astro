@@ -1016,6 +1016,142 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
             ctx.fillStyle = ch.col;
             ctx.fillRect(w * 0.65, h * ch.y, w * 0.24, h * 0.16);
           });
+        },
+        bert(ctx, w, h, t) {
+          const bg = ctx.createLinearGradient(0, 0, w, h);
+          bg.addColorStop(0, '#071A13');
+          bg.addColorStop(1, '#0C291E');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, w, h);
+
+          // Bidirectional transformer token rows (input -> attention -> hidden)
+          const tokenXs = [0.12, 0.27, 0.42, 0.57];
+          const topY = 0.24;
+          const botY = 0.74;
+
+          // Bidirectional attention arcs between tokens
+          for (let i = 0; i < tokenXs.length; i++) {
+            for (let j = 0; j < tokenXs.length; j++) {
+              const strong = (i + j + Math.floor(t)) % 3 === 0;
+              ctx.strokeStyle = strong ? '#F5B700' : '#27C4B8';
+              ctx.lineWidth = strong ? 1.8 : 0.9;
+              ctx.beginPath();
+              ctx.moveTo(tokenXs[i] * w, topY * h + 7);
+              ctx.lineTo(tokenXs[j] * w, botY * h - 7);
+              ctx.stroke();
+            }
+          }
+
+          // Token blocks
+          tokenXs.forEach((tx, i) => {
+            ctx.fillStyle = i === 0 ? '#F5B700' : '#EDF2EC';
+            ctx.fillRect(tx * w - 9, topY * h - 6, 18, 12);
+            ctx.fillStyle = i === 2 ? '#27C4B8' : '#1F7A4C';
+            ctx.fillRect(tx * w - 9, botY * h - 6, 18, 12);
+          });
+
+          // Sentiment polarity bars on right (+ / ~ / -)
+          const bars = [
+            { y: 0.2, len: 0.24, col: '#1F7A4C' },
+            { y: 0.44, len: 0.14, col: '#F5B700' },
+            { y: 0.68, len: 0.18, col: '#E84A27' }
+          ];
+          bars.forEach((b) => {
+            ctx.fillStyle = '#071A13';
+            ctx.fillRect(w * 0.69, h * b.y, w * 0.24, h * 0.14);
+            ctx.fillStyle = b.col;
+            ctx.fillRect(w * 0.69, h * b.y, w * b.len, h * 0.14);
+          });
+        },
+        crawler(ctx, w, h, t) {
+          const bg = ctx.createRadialGradient(w * 0.5, h * 0.5, 4, w * 0.5, h * 0.5, w * 0.58);
+          bg.addColorStop(0, '#1F7A4C');
+          bg.addColorStop(0.55, '#0C291E');
+          bg.addColorStop(1, '#071A13');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, w, h);
+
+          // Remote web page nodes around central crawler hub
+          const cx = w * 0.5;
+          const cy = h * 0.52;
+          const pages = [
+            [0.14, 0.22],
+            [0.12, 0.76],
+            [0.34, 0.18],
+            [0.86, 0.24],
+            [0.88, 0.76],
+            [0.68, 0.84]
+          ];
+
+          pages.forEach(([px, py], i) => {
+            ctx.save();
+            ctx.setLineDash([3, 3]);
+            ctx.strokeStyle = i % 2 === Math.floor(t) % 2 ? '#F5B700' : '#27C4B8';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(px * w, py * h);
+            ctx.stroke();
+            ctx.restore();
+
+            // Mini browser card
+            ctx.fillStyle = '#EDF2EC';
+            ctx.fillRect(px * w - 13, py * h - 9, 26, 18);
+            ctx.fillStyle = i % 2 === 0 ? '#27C4B8' : '#E84A27';
+            ctx.fillRect(px * w - 13, py * h - 9, 26, 5);
+          });
+
+          // Central crawler hub
+          ctx.fillStyle = '#071A13';
+          ctx.beginPath();
+          ctx.arc(cx, cy, 14, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#F5B700';
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+          ctx.fillStyle = '#F5B700';
+          ctx.beginPath();
+          ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+          ctx.fill();
+        },
+        analytics(ctx, w, h, t) {
+          const bg = ctx.createLinearGradient(0, 0, w, h);
+          bg.addColorStop(0, '#071A13');
+          bg.addColorStop(1, '#0C291E');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, w, h);
+
+          // Subtle chart grid
+          ctx.strokeStyle = 'rgba(237, 242, 236, 0.16)';
+          ctx.lineWidth = 1;
+          for (let gy = 0.25; gy < 1; gy += 0.25) {
+            ctx.beginPath();
+            ctx.moveTo(w * 0.08, h * gy);
+            ctx.lineTo(w * 0.92, h * gy);
+            ctx.stroke();
+          }
+
+          // Data volume bars
+          const heights = [0.28, 0.44, 0.36, 0.62, 0.54, 0.78, 0.68, 0.84];
+          const barW = (w * 0.78) / heights.length;
+          heights.forEach((hv, i) => {
+            const x = w * 0.11 + i * barW;
+            const bh = h * 0.68 * hv;
+            ctx.fillStyle = i === 5 || i === 7 ? '#F5B700' : i % 2 === 0 ? '#1F7A4C' : '#27C4B8';
+            ctx.fillRect(x, h * 0.86 - bh, barW * 0.66, bh);
+          });
+
+          // Signal trend line overlaid
+          ctx.strokeStyle = '#E84A27';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          heights.forEach((hv, i) => {
+            const x = w * 0.11 + i * barW + barW * 0.33;
+            const y = h * 0.82 - h * 0.64 * hv - Math.sin(t + i) * 2;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
         }
       };
 
