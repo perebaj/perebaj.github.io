@@ -85,7 +85,7 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
     id: 'high-school',
     navLabel: '2014–2016',
     period: '2014 – 2016',
-    title: 'Technical Computing & Science Olympiads',
+    title: 'High School, Technical School & Science Olympiads',
     location: 'Brazil',
     paragraphs: [
       'I attended a technical high school — regular classes in the morning and technical school at night, where I chose hardware and programming. It turned my curiosity from the repair bench into a solid practical foundation in code, circuits, and networks.',
