@@ -123,7 +123,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
                                 <canvas
                                   class="subcard__art"
                                   data-research-art={track.art}
-                                  width="280"
+                                  width={track.art === 'github' ? '392' : '280'}
                                   height="112"
                                   aria-hidden="true"
                                 />
@@ -1152,6 +1152,66 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
             else ctx.lineTo(x, y);
           });
           ctx.stroke();
+        },
+        github(ctx, w, h, t) {
+          // Crisp light GitHub contribution canvas so every green square pops
+          ctx.fillStyle = '#EDF2EC';
+          ctx.fillRect(0, 0, w, h);
+
+          const cols = 28;
+          const rows = 7;
+          const padX = w * 0.04;
+          const padTop = h * 0.24;
+          const padBot = h * 0.1;
+          const gridW = w - padX * 2;
+          const gridH = h - padTop - padBot;
+          const stepX = gridW / cols;
+          const stepY = gridH / rows;
+          const cell = Math.max(2, Math.min(stepX, stepY) * 0.76);
+          const offX = padX + (gridW - stepX * cols) * 0.5;
+
+          const peakCol = 19;
+          const peakRow = 3;
+
+          // Every single day filled in shades of green
+          const shades = ['#27C4B8', '#239E8A', '#1F7A4C', '#18633D'];
+          for (let c = 0; c < cols; c++) {
+            for (let r = 0; r < rows; r++) {
+              const x = offX + c * stepX + (stepX - cell) * 0.5;
+              const y = padTop + r * stepY + (stepY - cell) * 0.5;
+              if (c === peakCol && r === peakRow) continue;
+              const hash = (c * 13 + r * 7 + (c ^ r) * 3) % shades.length;
+              ctx.fillStyle = shades[hash];
+              ctx.fillRect(x, y, cell, cell);
+            }
+          }
+
+          // Peak day: darkest green (#071A13) with pulsing gold highlight ring
+          const px = offX + peakCol * stepX + (stepX - cell) * 0.5;
+          const py = padTop + peakRow * stepY + (stepY - cell) * 0.5;
+          ctx.fillStyle = '#071A13';
+          ctx.fillRect(px - 1, py - 1, cell + 2, cell + 2);
+          ctx.strokeStyle = Math.floor(t) % 2 === 0 ? '#F5B700' : '#E84A27';
+          ctx.lineWidth = Math.max(1.2, cell * 0.24);
+          ctx.strokeRect(px - 1.5, py - 1.5, cell + 3, cell + 3);
+
+          // Callout pointer line + dark tooltip pill above the 700-commit day
+          const tipW = w * 0.24;
+          const tipH = h * 0.16;
+          const tipX = Math.min(w - padX - tipW, Math.max(padX, px + cell * 0.5 - tipW * 0.5));
+          const tipY = h * 0.04;
+          ctx.strokeStyle = '#071A13';
+          ctx.lineWidth = Math.max(1, cell * 0.18);
+          ctx.beginPath();
+          ctx.moveTo(px + cell * 0.5, py - 2);
+          ctx.lineTo(px + cell * 0.5, tipY + tipH);
+          ctx.stroke();
+
+          ctx.fillStyle = '#071A13';
+          ctx.fillRect(tipX, tipY, tipW, tipH);
+          // Gold indicator bar inside tooltip
+          ctx.fillStyle = '#F5B700';
+          ctx.fillRect(tipX + tipW * 0.1, tipY + tipH * 0.32, tipW * 0.8, tipH * 0.36);
         }
       };
 

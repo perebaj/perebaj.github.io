@@ -25,7 +25,7 @@ export interface TimelineVideo {
 export interface ResearchTrack {
   title: string;
   description: string;
-  art?: 'network' | 'retina' | 'legal' | 'bert' | 'crawler' | 'analytics';
+  art?: 'network' | 'retina' | 'legal' | 'bert' | 'crawler' | 'analytics' | 'github';
 }
 
 export interface TimelineLink {
@@ -365,6 +365,14 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
     location: 'Berlin, Germany (remote)',
     paragraphs: [
       'Currently building distributed systems and observability infrastructure from the ground up in Go and Rust. High-throughput ingestion, telemetry pipelines, and zero-excuse shipping — build, build, build and build more.'
+    ],
+    researchTracks: [
+      {
+        title: 'GitHub Contributions · 700-Commit Peak Day',
+        description:
+          'Every single day filled green — shipping nonstop in Go and Rust, with one darkest-green peak day hitting 700 commits.',
+        art: 'github'
+      }
     ],
     photos: [
       {
