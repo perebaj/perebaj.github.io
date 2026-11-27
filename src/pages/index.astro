@@ -1,23 +1,1496 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { TIMELINE_CHAPTERS } from '../data/timeline';
+import '../styles/home.css';
+
+const title = 'Jonathan (jojo) — future seems so good';
+const description =
+  'Distributed systems engineer today, heading back to the hardware & robotics bench in 2027. Projects, stories, and notes.';
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
 <html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hey!</h1>
-			<p>
-			Welcome to my blog! Here I share my broke thoughts about everything that I'm in touch with. It can be related to engineering, startups, or even some crazy ideas that I have. I hope you enjoy it! 🚀
-			</p>
-		</main>
-		<Footer />
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/eu.png', Astro.url)} />
+
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={Astro.url} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={new URL('/eu.png', Astro.url)} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="scroll-meter" aria-hidden="true">
+      <div class="scroll-meter__bar" id="scrollBar"></div>
+    </div>
+
+    <header class="topbar">
+      <a class="brand-mark" href="#top">
+        <span class="brand-led" aria-hidden="true"></span>
+        jojo / perebaj
+      </a>
+
+      <div class="site-links">
+        <a href="#timeline">Timeline</a>
+        <a href="/blog">Blog</a>
+        <a href="https://github.com/perebaj" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/jjneno" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>future seems so good</h1>
+          <p class="hero-sub">
+            I’m Jonathan (jojo). I started soldering burned-out power supplies at 13, spent the last
+            years building distributed systems in Go and Rust, and in 2027 I’m heading back to the
+            hardware & robotics bench.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#timeline">Explore the timeline</a>
+            <a class="btn btn--light" href="/blog">Read the blog</a>
+          </div>
+        </div>
+
+        <div class="bitmap-frame">
+          <canvas id="heroCanvas" class="bitmap-canvas" width="440" height="310"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <main class="timeline-section" id="timeline">
+      <div class="wrap">
+        <div class="timeline-intro">
+          <h2>From a 13-year-old repair bench to hardware in 2027</h2>
+          <p>
+            Scroll through the chapters below. Every photo breathes automatically through the
+            Amazônia-98 color bitmap — hover or tap any photo to bring the original memory into
+            sharp focus.
+          </p>
+        </div>
+
+        <div class="timeline-list">
+          {
+            TIMELINE_CHAPTERS.map((chapter) => {
+              const hasPhotos = Boolean(chapter.photos && chapter.photos.length > 0);
+              const multiPhotos = Boolean(chapter.photos && chapter.photos.length > 1);
+              return (
+                <article
+                  id={chapter.id}
+                  data-chapter={chapter.id}
+                  class={`chapter ${chapter.featuredDark ? 'chapter--dark' : ''}`}
+                >
+                  <div class="chapter__meta">
+                    <span class="chapter__period">{chapter.period}</span>
+                    {chapter.location && (
+                      <span class="chapter__location">{chapter.location}</span>
+                    )}
+                  </div>
+
+                  <h3 class="chapter__title">{chapter.title}</h3>
+
+                  <div class={`chapter__layout ${hasPhotos ? '' : 'chapter__layout--single'}`}>
+                    <div class="chapter__copy">
+                      {chapter.paragraphs.map((paragraph) => (
+                        <p>{paragraph}</p>
+                      ))}
+
+                      {chapter.researchTracks && (
+                        <div class="subgrid">
+                          {chapter.researchTracks.map((track) => (
+                            <div class="subcard">
+                              {track.art && (
+                                <canvas
+                                  class="subcard__art"
+                                  data-research-art={track.art}
+                                  width="280"
+                                  height="112"
+                                  aria-hidden="true"
+                                />
+                              )}
+                              <h4>{track.title}</h4>
+                              <p>{track.description}</p>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      {chapter.highlights && (
+                        <div class="subgrid">
+                          {chapter.highlights.map((item) => (
+                            <div class="subcard">
+                              <h4>{item.title}</h4>
+                              <p>{item.detail}</p>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      {chapter.links && (
+                        <div class="link-row">
+                          {chapter.links.map((link) => (
+                            <a
+                              class="chapter-link"
+                              href={link.href}
+                              target={link.external ? '_blank' : undefined}
+                              rel={link.external ? 'noreferrer' : undefined}
+                            >
+                              {link.label}
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    {hasPhotos && chapter.photos && (
+                      <div class={multiPhotos ? 'photo-grid-multi' : 'photo-stack'}>
+                        {chapter.photos.map((photo, idx) => {
+                          const focalY = photo.focalY ?? 0.5;
+                          const isPortrait = photo.aspect === 'portrait';
+                          const isContain = photo.fit === 'contain';
+                          return (
+                            <figure
+                              class="dither-figure"
+                              data-dither-photo
+                              data-stagger={idx}
+                              data-focal-y={focalY}
+                              data-fit={photo.fit ?? 'cover'}
+                              title="Hover or click to toggle original photo"
+                            >
+                              <div class={`dither-stage ${isPortrait ? 'dither-stage--portrait' : ''}`}>
+                                <img
+                                  class={`dither-original ${isContain ? 'dither-original--contain' : ''}`}
+                                  src={photo.src}
+                                  alt={photo.alt}
+                                  style={`object-position: 50% ${Math.round(focalY * 100)}%`}
+                                  loading="lazy"
+                                />
+                                <canvas
+                                  class="dither-canvas"
+                                  width={isPortrait ? '360' : '400'}
+                                  height={isPortrait ? '450' : '300'}
+                                  aria-hidden="true"
+                                />
+                                {photo.bbox && (
+                                  <div
+                                    class="cv-bbox"
+                                    style={`left:${photo.bbox.x}%;top:${photo.bbox.y}%;width:${photo.bbox.w}%;height:${photo.bbox.h}%;`}
+                                    aria-hidden="true"
+                                  >
+                                    <span class="cv-bbox__label">{photo.bbox.label}</span>
+                                  </div>
+                                )}
+                                <span class="dither-badge">BITMAP</span>
+                              </div>
+                              <figcaption>{photo.caption}</figcaption>
+                            </figure>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+
+                  {chapter.showNozzleCad && (
+                    <div class="pid-showcase" id="boitataPid">
+                      <div class="cad-showcase__bar">
+                        <span>P&amp;ID // THE SYSTEM (BIG PICTURE) — HYBRID PROPULSION</span>
+                        <div class="cad-controls">
+                          <button class="chip-btn is-active" type="button" data-pid-mode="fire">
+                            1. Fire (Burn)
+                          </button>
+                          <button class="chip-btn" type="button" data-pid-mode="fill">
+                            2. Fill (N₂O)
+                          </button>
+                          <button class="chip-btn" type="button" data-pid-mode="purge">
+                            3. Purge (N₂)
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="pid-stage">
+                        <svg
+                          class="pid-svg"
+                          viewBox="0 0 980 460"
+                          role="img"
+                          aria-label="Projeto Boitatá hybrid rocket propulsion P&ID system diagram"
+                        >
+                          <defs>
+                            <marker
+                              id="arrow-sol"
+                              viewBox="0 0 10 10"
+                              refX="8"
+                              refY="5"
+                              markerWidth="6"
+                              markerHeight="6"
+                              orient="auto-start-reverse"
+                            >
+                              <path d="M 0 1 L 10 5 L 0 9 z" fill="#F5B700" />
+                            </marker>
+                            <marker
+                              id="arrow-muted"
+                              viewBox="0 0 10 10"
+                              refX="8"
+                              refY="5"
+                              markerWidth="6"
+                              markerHeight="6"
+                              orient="auto-start-reverse"
+                            >
+                              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F7A4C" />
+                            </marker>
+                          </defs>
+
+                          <!-- PIPES -->
+                          <!-- N2O tank -> Supply valve -->
+                          <path
+                            class="pid-pipe"
+                            data-pipe="n2o-supply"
+                            d="M 110 88 C 165 88, 195 96, 232 106"
+                            marker-end="url(#arrow-muted)"
+                          />
+                          <!-- N2 tank -> Supply valve -->
+                          <path
+                            class="pid-pipe"
+                            data-pipe="n2-supply"
+                            d="M 110 310 C 175 295, 200 185, 236 132"
+                            marker-end="url(#arrow-muted)"
+                          />
+                          <!-- Supply valve -> Quick hitch -->
+                          <path
+                            class="pid-pipe"
+                            data-pipe="supply-hitch"
+                            d="M 294 114 L 380 114"
+                            marker-end="url(#arrow-muted)"
+                          />
+                          <!-- Quick hitch -> Triple connection #1 -->
+                          <path
+                            class="pid-pipe"
+                            data-pipe="hitch-triple1"
+                            d="M 412 138 L 432 204"
+                            marker-end="url(#arrow-muted)"
+                          />
+                          <!-- Triple connection #1 <-> Son tank (Run tank) -->
+                          <path
+                            class="pid-pipe"
+                            data-pipe="triple1-sontank"
+                            d="M 404 228 C 330 278, 255 316, 232 346 L 266 346"
+                            marker-end="url(#arrow-muted)"
+                          />
+                          <!-- Triple connection #1 -> Main solenoid valve -->
+                          <path
+                            class="pid-pipe"
+                            data-pipe="triple1-valve"
+                            d="M 468 222 L 568 222"
+                            marker-end="url(#arrow-muted)"
+                          />
+                          <!-- Main solenoid valve -> Vortical Injector -->
+                          <path
+                            class="pid-pipe"
+                            data-pipe="valve-injector"
+                            d="M 632 222 L 690 222"
+                            marker-end="url(#arrow-muted)"
+                          />
+                          <!-- Injector -> Combustion Chamber -->
+                          <path
+                            class="pid-pipe"
+                            data-pipe="injector-chamber"
+                            d="M 792 222 L 832 222"
+                            marker-end="url(#arrow-muted)"
+                          />
+                          <!-- Combustion Chamber -> Thermocouple + Transducer -->
+                          <path
+                            class="pid-pipe"
+                            data-pipe="chamber-sensors"
+                            d="M 898 256 L 898 312"
+                            marker-end="url(#arrow-muted)"
+                          />
+                          <!-- Son tank -> Triple connection #2 -->
+                          <path
+                            class="pid-pipe"
+                            data-pipe="sontank-triple2"
+                            d="M 382 346 L 456 346"
+                            marker-end="url(#arrow-muted)"
+                          />
+                          <!-- Triple connection #2 -> Pressure Transducer -->
+                          <path
+                            class="pid-pipe"
+                            data-pipe="triple2-transducer"
+                            d="M 488 378 L 488 410"
+                            marker-end="url(#arrow-muted)"
+                          />
+                          <!-- Triple connection #2 -> Purge valve -->
+                          <path
+                            class="pid-pipe"
+                            data-pipe="triple2-purge"
+                            d="M 520 346 L 642 362"
+                            marker-end="url(#arrow-muted)"
+                          />
+                          <!-- Purge valve -> Atmosphere -->
+                          <path
+                            class="pid-pipe"
+                            data-pipe="purge-atm"
+                            d="M 706 364 L 792 382"
+                            marker-end="url(#arrow-muted)"
+                          />
+
+                          <!-- N2O TANK -->
+                          <g class="pid-node" data-node="n2o-tank">
+                            <path
+                              d="M 32 48 Q 71 22 110 48 L 110 162 Q 71 182 32 162 Z"
+                              fill="#0C291E"
+                              stroke="#27C4B8"
+                              stroke-width="2"
+                            />
+                            <line x1="71" y1="22" x2="71" y2="34" stroke="#27C4B8" stroke-width="2" />
+                            <line x1="63" y1="22" x2="79" y2="22" stroke="#27C4B8" stroke-width="2" />
+                            <text x="71" y="102" text-anchor="middle" fill="#F5B700" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">N₂O</text>
+                            <text x="71" y="122" text-anchor="middle" fill="#EDF2EC" font-family="IBM Plex Mono, monospace" font-size="10">OXIDIZER</text>
+                          </g>
+
+                          <!-- N2 TANK -->
+                          <g class="pid-node" data-node="n2-tank">
+                            <path
+                              d="M 32 252 Q 71 226 110 252 L 110 366 Q 71 386 32 366 Z"
+                              fill="#0C291E"
+                              stroke="#27C4B8"
+                              stroke-width="2"
+                            />
+                            <line x1="71" y1="226" x2="71" y2="238" stroke="#27C4B8" stroke-width="2" />
+                            <line x1="63" y1="226" x2="79" y2="226" stroke="#27C4B8" stroke-width="2" />
+                            <text x="71" y="306" text-anchor="middle" fill="#27C4B8" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">N₂</text>
+                            <text x="71" y="326" text-anchor="middle" fill="#EDF2EC" font-family="IBM Plex Mono, monospace" font-size="10">PURGE GAS</text>
+                          </g>
+
+                          <!-- SUPPLY VALVE -->
+                          <g class="pid-node" data-node="supply-valve">
+                            <polygon points="236,96 264,114 236,132" fill="#0C291E" stroke="#EDF2EC" stroke-width="2" />
+                            <polygon points="292,96 264,114 292,132" fill="#0C291E" stroke="#EDF2EC" stroke-width="2" />
+                            <line x1="264" y1="114" x2="264" y2="84" stroke="#EDF2EC" stroke-width="2" />
+                            <line x1="252" y1="84" x2="276" y2="84" stroke="#EDF2EC" stroke-width="2" />
+                            <text x="264" y="72" text-anchor="middle" fill="#EDF2EC" font-family="IBM Plex Mono, monospace" font-size="11">Supply Valve</text>
+                          </g>
+
+                          <!-- QUICK HITCH -->
+                          <g class="pid-node" data-node="quick-hitch">
+                            <rect x="384" y="96" width="54" height="36" fill="#0C291E" stroke="#EDF2EC" stroke-width="2" />
+                            <line x1="384" y1="114" x2="438" y2="114" stroke="#F5B700" stroke-width="2" />
+                            <line x1="411" y1="96" x2="411" y2="132" stroke="#F5B700" stroke-width="2" stroke-dasharray="4 3" />
+                            <text x="411" y="84" text-anchor="middle" fill="#EDF2EC" font-family="IBM Plex Mono, monospace" font-size="11">Quick Hitch</text>
+                          </g>
+
+                          <!-- TRIPLE CONNECTION #1 -->
+                          <g class="pid-node" data-node="triple1">
+                            <polygon points="406,204 436,222 406,240" fill="#0C291E" stroke="#EDF2EC" stroke-width="2" />
+                            <polygon points="466,204 436,222 466,240" fill="#0C291E" stroke="#EDF2EC" stroke-width="2" />
+                            <path d="M 422 198 Q 436 180 450 198 Z" fill="#1F7A4C" stroke="#EDF2EC" stroke-width="1.8" />
+                            <line x1="436" y1="222" x2="436" y2="198" stroke="#EDF2EC" stroke-width="2" />
+                            <text x="436" y="172" text-anchor="middle" fill="#EDF2EC" font-family="IBM Plex Mono, monospace" font-size="11">Triple Connection</text>
+                          </g>
+
+                          <!-- MAIN SOLENOID VALVE (12V Electronics) -->
+                          <g class="pid-node" data-node="main-valve">
+                            <polygon points="572,204 600,222 572,240" fill="#0C291E" stroke="#F5B700" stroke-width="2" />
+                            <polygon points="628,204 600,222 628,240" fill="#0C291E" stroke="#F5B700" stroke-width="2" />
+                            <rect x="588" y="182" width="24" height="16" fill="#E84A27" stroke="#F5B700" stroke-width="1.8" />
+                            <line x1="600" y1="222" x2="600" y2="198" stroke="#F5B700" stroke-width="2" />
+                            <text x="600" y="172" text-anchor="middle" fill="#F5B700" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">12V Solenoid</text>
+                            <text x="600" y="256" text-anchor="middle" fill="#27C4B8" font-family="IBM Plex Mono, monospace" font-size="9">ELECTRONICS CTRL</text>
+                          </g>
+
+                          <!-- VORTICAL INJECTOR -->
+                          <g class="pid-node" data-node="injector">
+                            <rect x="694" y="196" width="96" height="52" rx="4" fill="#0C291E" stroke="#27C4B8" stroke-width="2" />
+                            <text x="742" y="219" text-anchor="middle" fill="#EDF2EC" font-family="Chakra Petch, sans-serif" font-size="13" font-weight="700">Vortical</text>
+                            <text x="742" y="236" text-anchor="middle" fill="#27C4B8" font-family="IBM Plex Mono, monospace" font-size="10">Injector</text>
+                          </g>
+
+                          <!-- COMBUSTION CHAMBER -->
+                          <g class="pid-node" data-node="chamber">
+                            <rect x="836" y="190" width="124" height="64" rx="4" fill="#0C291E" stroke="#E84A27" stroke-width="2" />
+                            <text x="898" y="217" text-anchor="middle" fill="#F5B700" font-family="Chakra Petch, sans-serif" font-size="13" font-weight="700">Combustion</text>
+                            <text x="898" y="235" text-anchor="middle" fill="#EDF2EC" font-family="IBM Plex Mono, monospace" font-size="10">Chamber + Nozzle</text>
+                          </g>
+
+                          <!-- THERMOCOUPLE + TRANSDUCER -->
+                          <g class="pid-node" data-node="chamber-sensors">
+                            <rect x="836" y="316" width="124" height="56" rx="4" fill="#0C291E" stroke="#1F7A4C" stroke-width="2" />
+                            <text x="898" y="340" text-anchor="middle" fill="#27C4B8" font-family="IBM Plex Mono, monospace" font-size="11">Thermocouple</text>
+                            <text x="898" y="357" text-anchor="middle" fill="#EDF2EC" font-family="IBM Plex Mono, monospace" font-size="10">+ Transducer</text>
+                          </g>
+
+                          <!-- SON TANK (RUN TANK) -->
+                          <g class="pid-node" data-node="son-tank">
+                            <rect x="268" y="322" width="114" height="48" rx="4" fill="#0C291E" stroke="#F5B700" stroke-width="2" />
+                            <text x="325" y="344" text-anchor="middle" fill="#F5B700" font-family="Chakra Petch, sans-serif" font-size="13" font-weight="700">Son Tank</text>
+                            <text x="325" y="359" text-anchor="middle" fill="#EDF2EC" font-family="IBM Plex Mono, monospace" font-size="9">ONBOARD RUN TANK</text>
+                          </g>
+
+                          <!-- TRIPLE CONNECTION #2 -->
+                          <g class="pid-node" data-node="triple2">
+                            <polygon points="458,328 488,346 458,364" fill="#0C291E" stroke="#EDF2EC" stroke-width="2" />
+                            <polygon points="518,328 488,346 518,364" fill="#0C291E" stroke="#EDF2EC" stroke-width="2" />
+                            <path d="M 474 322 Q 488 304 502 322 Z" fill="#1F7A4C" stroke="#EDF2EC" stroke-width="1.8" />
+                            <line x1="488" y1="346" x2="488" y2="322" stroke="#EDF2EC" stroke-width="2" />
+                            <text x="488" y="298" text-anchor="middle" fill="#EDF2EC" font-family="IBM Plex Mono, monospace" font-size="11">Triple Connection</text>
+                          </g>
+
+                          <!-- PRESSURE TRANSDUCER -->
+                          <g class="pid-node" data-node="transducer">
+                            <rect x="434" y="414" width="108" height="32" rx="3" fill="#0C291E" stroke="#27C4B8" stroke-width="1.8" />
+                            <text x="488" y="434" text-anchor="middle" fill="#27C4B8" font-family="IBM Plex Mono, monospace" font-size="11">Transducer</text>
+                          </g>
+
+                          <!-- PURGE VALVE -->
+                          <g class="pid-node" data-node="purge-valve">
+                            <polygon points="646,346 674,364 646,382" fill="#0C291E" stroke="#27C4B8" stroke-width="2" />
+                            <polygon points="702,346 674,364 702,382" fill="#0C291E" stroke="#27C4B8" stroke-width="2" />
+                            <line x1="674" y1="364" x2="674" y2="334" stroke="#27C4B8" stroke-width="2" />
+                            <line x1="662" y1="334" x2="686" y2="334" stroke="#27C4B8" stroke-width="2" />
+                            <text x="674" y="324" text-anchor="middle" fill="#27C4B8" font-family="IBM Plex Mono, monospace" font-size="11">Purge Valve</text>
+                          </g>
+
+                          <!-- ATMOSPHERE -->
+                          <g class="pid-node" data-node="atmosphere">
+                            <text x="802" y="388" fill="#EDF2EC" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">ATMOSPHERE</text>
+                          </g>
+                        </svg>
+                      </div>
+
+                      <div class="pid-caption-bar">
+                        <span id="pidStatusText">
+                          <strong>FIRE MODE:</strong> Onboard run tank feeds N₂O through the 12V solenoid valve and vortical injector into the combustion chamber, monitored by thermocouple &amp; pressure transducers.
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  {chapter.showNozzleCad && (
+                    <div class="cad-showcase">
+                      <div class="cad-showcase__bar">
+                        <span>CAD // DE LAVAL GRAPHITE NOZZLE — 360° TURNTABLE</span>
+                        <div class="cad-controls">
+                          <button class="chip-btn is-active" type="button" id="cadCutawayBtn">
+                            Cutaway: ON
+                          </button>
+                          <button class="chip-btn is-active" type="button" id="cadSpinBtn">
+                            360° Spin: ON
+                          </button>
+                        </div>
+                      </div>
+                      <div class="cad-grid">
+                        <div class="cad-panel">
+                          <div class="eq-block">
+                            <p class="eq-block__label">Choked Throat</p>
+                            <p class="eq-block__math">M* = 1.0 &nbsp;at&nbsp; A = A*</p>
+                            <p class="eq-block__note">
+                              Flow accelerates from subsonic (M &lt; 1) in the converging cone to sonic
+                              at the throat, then supersonic (M &gt; 1) in the diverging bell.
+                            </p>
+                          </div>
+                          <div class="eq-block">
+                            <p class="eq-block__label">Area–Mach Relation</p>
+                            <p class="eq-block__math">
+                              A / A* = (1/M) · [ (2/(γ+1)) · (1 + ((γ−1)/2)M²) ]^((γ+1)/(2(γ−1)))
+                            </p>
+                            <p class="eq-block__note">
+                              Expansion ratio ε = Aₑ / A* sets exhaust Mach number and pressure match.
+                            </p>
+                          </div>
+                        </div>
+
+                        <div class="cad-viewport">
+                          <canvas
+                            id="nozzleCadCanvas"
+                            class="cad-canvas"
+                            width="460"
+                            height="310"
+                          />
+                          <div class="cad-hud">
+                            <span id="cadAngleHud">ROT: 0°</span>
+                            <span>DRAG TO ORBIT · GRAPHITE C-D</span>
+                          </div>
+                        </div>
+
+                        <div class="cad-panel cad-panel--right">
+                          <div class="eq-block">
+                            <p class="eq-block__label">Rocket Thrust</p>
+                            <p class="eq-block__math">F = ṁ · vₑ + (pₑ − pₐ) · Aₑ</p>
+                            <p class="eq-block__note">
+                              Converts chamber thermal energy into exhaust kinetic momentum and pressure
+                              thrust.
+                            </p>
+                          </div>
+                          <div class="eq-block">
+                            <p class="eq-block__label">Specific Impulse &amp; Material</p>
+                            <p class="eq-block__math">Iₛₚ = F / (ṁ · g₀)</p>
+                            <p class="eq-block__note">
+                              Machined isostatic graphite (~3900 K sublimation) resists throat erosion
+                              during hybrid burns.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {chapter.vorticalMedia && chapter.vorticalMedia.length > 0 && (
+                    <div class="video-reel">
+                      <div class="video-reel__head">
+                        <h4>Vortical Flow &amp; Hybrid Combustion</h4>
+                        <span class="video-reel__hint">
+                          oxidizer vortex injection &amp; single-perforated grain burn
+                        </span>
+                      </div>
+                      <div class="vortical-grid">
+                        {chapter.vorticalMedia.map((item) => (
+                          <figure class="vortical-card">
+                            <div class="video-card__bar">
+                              <span>{item.label}</span>
+                              <span class="video-card__dot" aria-hidden="true" />
+                            </div>
+                            <img src={item.src} alt={item.caption} loading="lazy" />
+                            <figcaption>{item.caption}</figcaption>
+                          </figure>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {chapter.videos && chapter.videos.length > 0 && (
+                    <div class="video-reel">
+                      <div class="video-reel__head">
+                        <h4>Bench &amp; Lab Clips</h4>
+                        <span class="video-reel__hint">
+                          {chapter.videos.length} silent loops · hover or tap controls to pause
+                        </span>
+                      </div>
+                      <div class="video-grid">
+                        {chapter.videos.map((video) => (
+                          <figure class="video-card">
+                            <div class="video-card__bar">
+                              <span>{video.label}</span>
+                              <span class="video-card__dot" aria-hidden="true" />
+                            </div>
+                            <video
+                              src={video.src}
+                              muted
+                              autoplay
+                              loop
+                              controls
+                              preload="metadata"
+                              playsinline
+                            />
+                            <figcaption>{video.caption}</figcaption>
+                          </figure>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </article>
+              );
+            })
+          }
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Jonathan (jojo) · future seems so good</span>
+        <div class="footer-links">
+          <a href="/blog">Blog</a>
+          <a href="https://github.com/perebaj" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://github.com/perebaj/jjhandbook" target="_blank" rel="noreferrer">
+            jjhandbook
+          </a>
+          <a href="https://www.linkedin.com/in/jjneno" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://x.com/jj_neno" target="_blank" rel="noreferrer">X / Twitter</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // 4x4 Bayer ordered dithering matrix
+      const BAYER4 = [
+        [0, 8, 2, 10],
+        [12, 4, 14, 6],
+        [3, 11, 1, 9],
+        [15, 7, 13, 5]
+      ];
+
+      // Amazônia-98 color palette (RGB)
+      const PALETTE = [
+        [7, 26, 19],
+        [12, 41, 30],
+        [31, 122, 76],
+        [39, 196, 184],
+        [245, 183, 0],
+        [232, 74, 39],
+        [237, 242, 236]
+      ];
+
+      function nearestColor(r: number, g: number, b: number) {
+        let best = PALETTE[0];
+        let bestDist = Infinity;
+        for (const c of PALETTE) {
+          const dr = r - c[0];
+          const dg = g - c[1];
+          const db = b - c[2];
+          const d = dr * dr + dg * dg + db * db;
+          if (d < bestDist) {
+            bestDist = d;
+            best = c;
+          }
+        }
+        return best;
+      }
+
+      function renderDithered(
+        canvas: HTMLCanvasElement,
+        drawScene: (ctx: CanvasRenderingContext2D, w: number, h: number, t: number) => void,
+        pixelSize: number,
+        t = 0
+      ) {
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const w = canvas.width;
+        const h = canvas.height;
+        const sw = Math.max(16, Math.floor(w / pixelSize));
+        const sh = Math.max(16, Math.floor(h / pixelSize));
+
+        const off = document.createElement('canvas');
+        off.width = sw;
+        off.height = sh;
+        const octx = off.getContext('2d');
+        if (!octx) return;
+
+        drawScene(octx, sw, sh, t);
+
+        const img = octx.getImageData(0, 0, sw, sh);
+        const data = img.data;
+        const spread = 46;
+
+        for (let y = 0; y < sh; y++) {
+          for (let x = 0; x < sw; x++) {
+            const i = (y * sw + x) * 4;
+            const threshold = (BAYER4[y & 3][x & 3] / 16 - 0.5) * spread;
+            const c = nearestColor(
+              data[i] + threshold,
+              data[i + 1] + threshold,
+              data[i + 2] + threshold
+            );
+            data[i] = c[0];
+            data[i + 1] = c[1];
+            data[i + 2] = c[2];
+            data[i + 3] = 255;
+          }
+        }
+
+        octx.putImageData(img, 0, 0);
+        ctx.imageSmoothingEnabled = false;
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(off, 0, 0, w, h);
+      }
+
+      // Hero generative scenes
+      const heroScenes: Record<
+        string,
+        (ctx: CanvasRenderingContext2D, w: number, h: number, t: number) => void
+      > = {
+        amazon(ctx, w, h, t) {
+          const sky = ctx.createLinearGradient(0, 0, 0, h * 0.65);
+          sky.addColorStop(0, '#0C291E');
+          sky.addColorStop(0.55, '#27C4B8');
+          sky.addColorStop(1, '#F5B700');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, w, h);
+
+          const sunX = w * 0.66 + Math.sin(t * 0.65) * (w * 0.04);
+          const sunY = h * 0.36;
+          const sunGrad = ctx.createRadialGradient(sunX, sunY, 2, sunX, sunY, h * 0.28);
+          sunGrad.addColorStop(0, '#EDF2EC');
+          sunGrad.addColorStop(0.45, '#F5B700');
+          sunGrad.addColorStop(0.85, '#E84A27');
+          sunGrad.addColorStop(1, 'rgba(232,74,39,0)');
+          ctx.fillStyle = sunGrad;
+          ctx.beginPath();
+          ctx.arc(sunX, sunY, h * 0.28, 0, Math.PI * 2);
+          ctx.fill();
+
+          const river = ctx.createLinearGradient(0, h * 0.56, 0, h);
+          river.addColorStop(0, '#27C4B8');
+          river.addColorStop(0.5, '#1F7A4C');
+          river.addColorStop(1, '#071A13');
+          ctx.fillStyle = river;
+          ctx.fillRect(0, h * 0.56, w, h * 0.44);
+
+          ctx.fillStyle = '#1F7A4C';
+          ctx.beginPath();
+          ctx.moveTo(0, h * 0.64);
+          for (let x = 0; x <= w; x += 4) {
+            const y =
+              h * 0.56 + Math.sin(x * 0.09 + 1.2) * (h * 0.06) + Math.cos(x * 0.22) * (h * 0.03);
+            ctx.lineTo(x, y);
+          }
+          ctx.lineTo(w, h);
+          ctx.lineTo(0, h);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.strokeStyle = '#F5B700';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(0, h * 0.82);
+          ctx.lineTo(w * 0.32, h * 0.82);
+          ctx.lineTo(w * 0.44, h * 0.72);
+          ctx.lineTo(w, h * 0.72);
+          ctx.stroke();
+        },
+        pcb(ctx, w, h, t) {
+          const bg = ctx.createLinearGradient(0, 0, w, h);
+          bg.addColorStop(0, '#071A13');
+          bg.addColorStop(0.5, '#0C291E');
+          bg.addColorStop(1, '#1F7A4C');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.strokeStyle = '#F5B700';
+          ctx.lineWidth = 2;
+          for (let i = 0; i < 6; i++) {
+            const y = h * (0.15 + i * 0.14);
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(w * (0.3 + (i % 3) * 0.12), y);
+            ctx.lineTo(w * (0.42 + (i % 3) * 0.12), y + (i % 2 ? 12 : -12));
+            ctx.lineTo(w, y + (i % 2 ? 12 : -12));
+            ctx.stroke();
+          }
+          ctx.fillStyle = '#071A13';
+          ctx.fillRect(w * 0.36, h * 0.28, w * 0.28, h * 0.44);
+          ctx.strokeStyle = '#27C4B8';
+          ctx.strokeRect(w * 0.36, h * 0.28, w * 0.28, h * 0.44);
+
+          const px = (t * 28) % w;
+          const pulse = ctx.createRadialGradient(px, h * 0.5, 1, px, h * 0.5, h * 0.22);
+          pulse.addColorStop(0, '#E84A27');
+          pulse.addColorStop(0.5, '#F5B700');
+          pulse.addColorStop(1, 'rgba(245,183,0,0)');
+          ctx.fillStyle = pulse;
+          ctx.beginPath();
+          ctx.arc(px, h * 0.5, h * 0.22, 0, Math.PI * 2);
+          ctx.fill();
+        },
+        rocket(ctx, w, h, t) {
+          const bg = ctx.createLinearGradient(0, 0, 0, h);
+          bg.addColorStop(0, '#071A13');
+          bg.addColorStop(0.6, '#0C291E');
+          bg.addColorStop(1, '#1F7A4C');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, w, h);
+
+          const ex = ctx.createRadialGradient(w * 0.5, h * 0.78, 2, w * 0.5, h * 0.78, h * 0.36);
+          ex.addColorStop(0, '#EDF2EC');
+          ex.addColorStop(0.35, '#F5B700');
+          ex.addColorStop(0.7, '#E84A27');
+          ex.addColorStop(1, 'rgba(232,74,39,0)');
+          ctx.fillStyle = ex;
+          ctx.beginPath();
+          ctx.arc(w * 0.5, h * 0.78, h * 0.36, 0, Math.PI * 2);
+          ctx.fill();
+
+          const lift = Math.sin(t * 2) * 3;
+          ctx.fillStyle = '#EDF2EC';
+          ctx.beginPath();
+          ctx.moveTo(w * 0.5, h * 0.14 + lift);
+          ctx.lineTo(w * 0.58, h * 0.36 + lift);
+          ctx.lineTo(w * 0.58, h * 0.66 + lift);
+          ctx.lineTo(w * 0.42, h * 0.66 + lift);
+          ctx.lineTo(w * 0.42, h * 0.36 + lift);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#E84A27';
+          ctx.beginPath();
+          ctx.moveTo(w * 0.42, h * 0.54 + lift);
+          ctx.lineTo(w * 0.34, h * 0.7 + lift);
+          ctx.lineTo(w * 0.42, h * 0.66 + lift);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(w * 0.58, h * 0.54 + lift);
+          ctx.lineTo(w * 0.66, h * 0.7 + lift);
+          ctx.lineTo(w * 0.58, h * 0.66 + lift);
+          ctx.fill();
+        }
+      };
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const heroCanvas = document.getElementById('heroCanvas') as HTMLCanvasElement | null;
+      const pixelRange = document.getElementById('pixelSize') as HTMLInputElement | null;
+      const pixelReadout = document.getElementById('pixelReadout');
+
+      const HERO_SCENE_ORDER = ['amazon', 'pcb', 'rocket'];
+      let currentSceneIdx = 0;
+      let currentScene = HERO_SCENE_ORDER[0];
+      let heroPixelSize = 4;
+      let frameT = 0;
+      let heroAutoCycle = !reducedMotion;
+
+      const setHeroScene = (sceneName: string) => {
+        currentScene = sceneName;
+        const idx = HERO_SCENE_ORDER.indexOf(sceneName);
+        if (idx >= 0) currentSceneIdx = idx;
+        document.querySelectorAll<HTMLButtonElement>('[data-scene]').forEach((b) => {
+          b.classList.toggle('is-active', b.dataset.scene === sceneName);
+        });
+        if (heroCanvas) {
+          renderDithered(heroCanvas, heroScenes[currentScene], heroPixelSize, frameT);
+        }
+      };
+
+      if (heroCanvas) {
+        const tickHero = () => {
+          frameT += 0.04;
+          renderDithered(heroCanvas, heroScenes[currentScene], heroPixelSize, frameT);
+          if (!reducedMotion) {
+            window.setTimeout(() => requestAnimationFrame(tickHero), 95);
+          }
+        };
+        tickHero();
+
+        if (!reducedMotion) {
+          window.setInterval(() => {
+            if (!heroAutoCycle) return;
+            currentSceneIdx = (currentSceneIdx + 1) % HERO_SCENE_ORDER.length;
+            setHeroScene(HERO_SCENE_ORDER[currentSceneIdx]);
+          }, 4800);
+        }
+      }
+
+      pixelRange?.addEventListener('input', (e) => {
+        const val = Number((e.target as HTMLInputElement).value);
+        heroPixelSize = val;
+        if (pixelReadout) pixelReadout.textContent = `PIXEL: ${val}px`;
+        if (heroCanvas) {
+          renderDithered(heroCanvas, heroScenes[currentScene], heroPixelSize, frameT);
+        }
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('[data-scene]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          heroAutoCycle = false;
+          setHeroScene(btn.dataset.scene || 'amazon');
+        });
+      });
+
+      // Procedural Bayer color-bitmap pixel art for UFSCar research cards
+      const researchArts: Record<
+        string,
+        (ctx: CanvasRenderingContext2D, w: number, h: number, t: number) => void
+      > = {
+        network(ctx, w, h, t) {
+          const g = ctx.createLinearGradient(0, 0, w, h);
+          g.addColorStop(0, '#071A13');
+          g.addColorStop(0.6, '#0C291E');
+          g.addColorStop(1, '#1F7A4C');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+
+          const nodes = [
+            [0.14, 0.28],
+            [0.26, 0.72],
+            [0.42, 0.25],
+            [0.48, 0.68],
+            [0.68, 0.3],
+            [0.74, 0.74],
+            [0.88, 0.48]
+          ];
+          const edges = [
+            [0, 1],
+            [0, 2],
+            [1, 3],
+            [2, 3],
+            [4, 5],
+            [4, 6],
+            [5, 6]
+          ];
+          ctx.strokeStyle = '#27C4B8';
+          ctx.lineWidth = 1.6;
+          for (const [a, b] of edges) {
+            ctx.beginPath();
+            ctx.moveTo(nodes[a][0] * w, nodes[a][1] * h);
+            ctx.lineTo(nodes[b][0] * w, nodes[b][1] * h);
+            ctx.stroke();
+          }
+          // Highlighted structural gap bridge between clusters
+          ctx.save();
+          ctx.setLineDash([3, 3]);
+          ctx.strokeStyle = '#E84A27';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(nodes[2][0] * w, nodes[2][1] * h);
+          ctx.lineTo(nodes[4][0] * w, nodes[4][1] * h);
+          ctx.stroke();
+          ctx.restore();
+
+          nodes.forEach(([nx, ny], idx) => {
+            const pulse = idx === 2 || idx === 4 ? 4.5 + Math.sin(t * 2) * 0.8 : 3.4;
+            ctx.fillStyle = idx === 2 || idx === 4 ? '#F5B700' : '#EDF2EC';
+            ctx.beginPath();
+            ctx.arc(nx * w, ny * h, pulse, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        },
+        retina(ctx, w, h) {
+          const bg = ctx.createRadialGradient(w * 0.5, h * 0.5, 4, w * 0.5, h * 0.5, w * 0.52);
+          bg.addColorStop(0, '#F5B700');
+          bg.addColorStop(0.22, '#E84A27');
+          bg.addColorStop(0.55, '#1F7A4C');
+          bg.addColorStop(1, '#071A13');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, w, h);
+
+          // Retinal branching vessels
+          ctx.strokeStyle = '#071A13';
+          ctx.lineWidth = 1.8;
+          for (let a = 0; a < 6; a++) {
+            const ang = (a / 6) * Math.PI * 2 + 0.3;
+            ctx.beginPath();
+            ctx.moveTo(w * 0.5, h * 0.5);
+            const mx = w * 0.5 + Math.cos(ang) * w * 0.22;
+            const my = h * 0.5 + Math.sin(ang) * h * 0.32;
+            ctx.lineTo(mx, my);
+            ctx.lineTo(mx + Math.cos(ang + 0.45) * w * 0.16, my + Math.sin(ang + 0.45) * h * 0.2);
+            ctx.stroke();
+          }
+          // CNN detection scan box
+          ctx.strokeStyle = '#27C4B8';
+          ctx.lineWidth = 1.8;
+          ctx.strokeRect(w * 0.34, h * 0.22, w * 0.32, h * 0.56);
+        },
+        legal(ctx, w, h) {
+          const bg = ctx.createLinearGradient(0, 0, w, h);
+          bg.addColorStop(0, '#0C291E');
+          bg.addColorStop(1, '#071A13');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, w, h);
+
+          // Document sheet
+          ctx.fillStyle = '#EDF2EC';
+          ctx.fillRect(w * 0.12, h * 0.14, w * 0.42, h * 0.72);
+          // Text lines on document
+          const rows = [0.28, 0.42, 0.56, 0.7];
+          rows.forEach((ry, i) => {
+            ctx.fillStyle = i === 1 ? '#E84A27' : i === 2 ? '#1F7A4C' : '#0C291E';
+            ctx.fillRect(w * 0.17, h * ry, w * (i === 3 ? 0.22 : 0.32), h * 0.06);
+          });
+          // Auto-label classification chips on right
+          const chips = [
+            { y: 0.22, col: '#F5B700' },
+            { y: 0.44, col: '#27C4B8' },
+            { y: 0.66, col: '#E84A27' }
+          ];
+          chips.forEach((ch) => {
+            ctx.strokeStyle = '#F5B700';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(w * 0.54, h * (ch.y + 0.08));
+            ctx.lineTo(w * 0.64, h * (ch.y + 0.08));
+            ctx.stroke();
+            ctx.fillStyle = ch.col;
+            ctx.fillRect(w * 0.65, h * ch.y, w * 0.24, h * 0.16);
+          });
+        }
+      };
+
+      const RESEARCH_STEPS = [2, 3, 4, 5, 4, 3];
+      document.querySelectorAll<HTMLCanvasElement>('[data-research-art]').forEach((canvas, idx) => {
+        const key = canvas.dataset.researchArt || 'network';
+        const fn = researchArts[key];
+        if (!fn) return;
+        let step = idx % RESEARCH_STEPS.length;
+        renderDithered(canvas, fn, RESEARCH_STEPS[step], 0);
+        if (!reducedMotion) {
+          window.setInterval(() => {
+            step = (step + 1) % RESEARCH_STEPS.length;
+            renderDithered(canvas, fn, RESEARCH_STEPS[step], step);
+          }, 950);
+        }
+      });
+
+      // Automatic breathing color-bitmap on every timeline photo
+      const BREATHE_STEPS = [2, 2, 3, 4, 6, 8, 6, 4, 3];
+
+      function drawFitted(
+        ctx: CanvasRenderingContext2D,
+        img: HTMLImageElement,
+        w: number,
+        h: number,
+        focalY = 0.5,
+        fit = 'cover'
+      ) {
+        if (!img.naturalWidth || !img.naturalHeight) return;
+        const ir = img.naturalWidth / img.naturalHeight;
+        const cr = w / h;
+        let dw = w;
+        let dh = h;
+        let dx = 0;
+        let dy = 0;
+        if (fit === 'contain') {
+          ctx.fillStyle = '#EDF2EC';
+          ctx.fillRect(0, 0, w, h);
+          const pad = 2;
+          const aw = w - pad * 2;
+          const ah = h - pad * 2;
+          if (ir > aw / ah) {
+            dw = aw;
+            dh = aw / ir;
+          } else {
+            dh = ah;
+            dw = ah * ir;
+          }
+          dx = (w - dw) / 2;
+          dy = (h - dh) / 2;
+        } else if (ir > cr) {
+          dw = h * ir;
+          dx = (w - dw) / 2;
+        } else {
+          dh = w / ir;
+          dy = (h - dh) * focalY;
+        }
+        ctx.drawImage(img, dx, dy, dw, dh);
+      }
+
+      document.querySelectorAll<HTMLElement>('[data-dither-photo]').forEach((figure, idx) => {
+        const img = figure.querySelector<HTMLImageElement>('img.dither-original');
+        const canvas = figure.querySelector<HTMLCanvasElement>('canvas.dither-canvas');
+        const badge = figure.querySelector<HTMLElement>('.dither-badge');
+        if (!img || !canvas) return;
+
+        const focalY = Number(figure.dataset.focalY ?? '0.5');
+        const fit = figure.dataset.fit || 'cover';
+        let stepIdx = idx % BREATHE_STEPS.length;
+        let hovered = false;
+
+        const paint = (px: number) => {
+          if (!img.complete || !img.naturalWidth) return;
+          renderDithered(canvas, (ctx, w, h) => drawFitted(ctx, img, w, h, focalY, fit), px, 0);
+          if (badge) {
+            badge.textContent = figure.classList.contains('is-revealed') ? 'ORIGINAL' : `BITMAP ${px}px`;
+          }
+        };
+
+        if (img.complete && img.naturalWidth) {
+          paint(BREATHE_STEPS[stepIdx]);
+        } else {
+          img.addEventListener('load', () => paint(BREATHE_STEPS[stepIdx]), { once: true });
+        }
+
+        if (!reducedMotion) {
+          window.setInterval(() => {
+            if (hovered || figure.classList.contains('is-revealed')) return;
+            stepIdx = (stepIdx + 1) % BREATHE_STEPS.length;
+            paint(BREATHE_STEPS[stepIdx]);
+          }, 720);
+        }
+
+        figure.addEventListener('mouseenter', () => {
+          hovered = true;
+          if (badge) badge.textContent = 'ORIGINAL';
+        });
+        figure.addEventListener('mouseleave', () => {
+          hovered = false;
+          paint(BREATHE_STEPS[stepIdx]);
+        });
+        figure.addEventListener('click', () => {
+          figure.classList.toggle('is-revealed');
+          if (badge) {
+            badge.textContent = figure.classList.contains('is-revealed')
+              ? 'ORIGINAL'
+              : `BITMAP ${BREATHE_STEPS[stepIdx]}px`;
+          }
+        });
+      });
+
+      // Scroll progress bar
+      const scrollBar = document.getElementById('scrollBar');
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!scrollBar) return;
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+          scrollBar.style.width = `${pct}%`;
+        },
+        { passive: true }
+      );
+
+      // Active chapter highlight on scroll (rail dot + sticky topbar)
+      const navLinks = new Map<string, HTMLAnchorElement>();
+      document.querySelectorAll<HTMLAnchorElement>('[data-nav-target]').forEach((a) => {
+        if (a.dataset.navTarget) navLinks.set(a.dataset.navTarget, a);
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const el = entry.target as HTMLElement;
+            const id = el.dataset.chapter;
+            if (!id) return;
+            if (entry.isIntersecting) {
+              el.classList.add('is-inview');
+              navLinks.forEach((link, key) => {
+                link.classList.toggle('is-active', key === id);
+              });
+            }
+          });
+        },
+        { rootMargin: '-30% 0px -55% 0px', threshold: 0.05 }
+      );
+
+      document.querySelectorAll<HTMLElement>('[data-chapter]').forEach((el) => observer.observe(el));
+
+      // Interactive P&ID System Big Picture mode switcher
+      const pidRoot = document.getElementById('boitataPid');
+      const pidStatusText = document.getElementById('pidStatusText');
+      if (pidRoot) {
+        const PID_MODES: Record<
+          string,
+          {
+            pipes: string[];
+            pipeClass: string;
+            nodes: string[];
+            nodeClass: string;
+            summary: string;
+          }
+        > = {
+          fire: {
+            pipes: [
+              'triple1-sontank',
+              'triple1-valve',
+              'valve-injector',
+              'injector-chamber',
+              'chamber-sensors',
+              'sontank-triple2',
+              'triple2-transducer'
+            ],
+            pipeClass: 'is-flow-fire',
+            nodes: ['son-tank', 'triple1', 'main-valve', 'injector', 'chamber', 'chamber-sensors', 'transducer'],
+            nodeClass: 'is-hot',
+            summary:
+              '<strong>FIRE MODE:</strong> Onboard run tank feeds N₂O through the 12V solenoid valve and vortical injector into the combustion chamber, monitored by thermocouple &amp; pressure transducers.'
+          },
+          fill: {
+            pipes: ['n2o-supply', 'supply-hitch', 'hitch-triple1', 'triple1-sontank', 'sontank-triple2', 'triple2-transducer'],
+            pipeClass: 'is-flow-n2o',
+            nodes: ['n2o-tank', 'supply-valve', 'quick-hitch', 'triple1', 'son-tank', 'triple2', 'transducer'],
+            nodeClass: 'is-lit',
+            summary:
+              '<strong>FILL MODE (N₂O):</strong> Ground oxidizer tank loads liquid/gaseous N₂O through the supply valve and quick hitch into the onboard son tank while the transducer monitors pressure.'
+          },
+          purge: {
+            pipes: ['n2-supply', 'supply-hitch', 'hitch-triple1', 'triple1-sontank', 'sontank-triple2', 'triple2-purge', 'purge-atm'],
+            pipeClass: 'is-flow-n2',
+            nodes: ['n2-tank', 'supply-valve', 'quick-hitch', 'triple1', 'son-tank', 'triple2', 'purge-valve', 'atmosphere'],
+            nodeClass: 'is-cool',
+            summary:
+              '<strong>PURGE MODE (N₂):</strong> Inert nitrogen flushes residual oxidizer out of the tanks and plumbing through the purge valve to atmosphere before safe handling.'
+          }
+        };
+
+        const applyPidMode = (modeKey: string) => {
+          const cfg = PID_MODES[modeKey];
+          if (!cfg) return;
+          pidRoot.querySelectorAll<SVGElement>('[data-pipe]').forEach((p) => {
+            p.classList.remove('is-flow-fire', 'is-flow-n2o', 'is-flow-n2');
+            if (p.dataset.pipe && cfg.pipes.includes(p.dataset.pipe)) {
+              p.classList.add(cfg.pipeClass);
+            }
+          });
+          pidRoot.querySelectorAll<SVGElement>('[data-node]').forEach((n) => {
+            n.classList.remove('is-hot', 'is-lit', 'is-cool');
+            if (n.dataset.node && cfg.nodes.includes(n.dataset.node)) {
+              n.classList.add(cfg.nodeClass);
+            }
+          });
+          if (pidStatusText) pidStatusText.innerHTML = cfg.summary;
+        };
+
+        applyPidMode('fire');
+
+        pidRoot.querySelectorAll<HTMLButtonElement>('[data-pid-mode]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            pidRoot.querySelectorAll('[data-pid-mode]').forEach((b) => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            applyPidMode(btn.dataset.pidMode || 'fire');
+          });
+        });
+      }
+
+      // Interactive 360° 3D CAD Graphite de Laval Nozzle
+      const nozzleCanvas = document.getElementById('nozzleCadCanvas') as HTMLCanvasElement | null;
+      const cadCutawayBtn = document.getElementById('cadCutawayBtn');
+      const cadSpinBtn = document.getElementById('cadSpinBtn');
+      const cadAngleHud = document.getElementById('cadAngleHud');
+
+      if (nozzleCanvas) {
+        const nctx = nozzleCanvas.getContext('2d');
+        let yaw = 0.55;
+        let pitch = 0.38;
+        let cutaway = true;
+        let autoSpin = !reducedMotion;
+        let dragging = false;
+        let lastX = 0;
+        let lastY = 0;
+        let flowPhase = 0;
+
+        // Parametric de Laval nozzle profile: z in [-1.15, 1.15]
+        // z < -0.25: converging chamber; z = -0.25: throat A*; z > -0.25: diverging bell
+        function innerRadius(z: number) {
+          if (z < -0.25) {
+            const u = (z + 1.15) / 0.9; // 0 at inlet -> 1 at throat
+            return 0.62 - 0.36 * Math.sin((u * Math.PI) / 2);
+          }
+          const u = (z + 0.25) / 1.4; // 0 at throat -> 1 at exit
+          return 0.26 + 0.56 * Math.pow(u, 0.78);
+        }
+
+        function outerRadius(z: number) {
+          if (z < -0.75) return 0.92; // mounting flange
+          if (z < 0.05) return 0.78; // main graphite sleeve around throat
+          const u = (z - 0.05) / 1.1;
+          return 0.78 + 0.16 * u;
+        }
+
+        function project(x: number, y: number, z: number, w: number, h: number) {
+          // Rotate around Y (360° turntable) then X (tilt)
+          const cy = Math.cos(yaw);
+          const sy = Math.sin(yaw);
+          const x1 = x * cy - z * sy;
+          const z1 = x * sy + z * cy;
+
+          const cx = Math.cos(pitch);
+          const sx = Math.sin(pitch);
+          const y2 = y * cx - z1 * sx;
+          const z2 = y * sx + z1 * cx;
+
+          const dist = 4.2;
+          const scale = Math.min(w, h) * 0.66;
+          const f = dist / (dist - z2);
+          return {
+            sx: w * 0.5 + x1 * f * scale * 0.52,
+            sy: h * 0.5 - y2 * f * scale * 0.52,
+            z: z2
+          };
+        }
+
+        function drawNozzleCad() {
+          if (!nctx) return;
+          const w = nozzleCanvas.width;
+          const h = nozzleCanvas.height;
+          nctx.clearRect(0, 0, w, h);
+
+          const zSteps = 22;
+          const segs = 28;
+          const maxAngle = cutaway ? Math.PI * 1.45 : Math.PI * 2;
+          const startAngle = cutaway ? 0.35 : 0;
+
+          type Face = {
+            pts: { sx: number; sy: number; z: number }[];
+            zAvg: number;
+            fill: string;
+            stroke: string;
+          };
+          const faces: Face[] = [];
+
+          const addRevolution = (
+            radiusFn: (z: number) => number,
+            isInner: boolean
+          ) => {
+            for (let i = 0; i < zSteps; i++) {
+              const z0 = -1.15 + (2.3 * i) / zSteps;
+              const z1 = -1.15 + (2.3 * (i + 1)) / zSteps;
+              const r0 = radiusFn(z0);
+              const r1 = radiusFn(z1);
+
+              for (let j = 0; j < segs; j++) {
+                const a0 = startAngle + (maxAngle * j) / segs;
+                const a1 = startAngle + (maxAngle * (j + 1)) / segs;
+
+                const p00 = project(z0, r0 * Math.cos(a0), r0 * Math.sin(a0), w, h);
+                const p10 = project(z1, r1 * Math.cos(a0), r1 * Math.sin(a0), w, h);
+                const p11 = project(z1, r1 * Math.cos(a1), r1 * Math.sin(a1), w, h);
+                const p01 = project(z0, r0 * Math.cos(a1), r0 * Math.sin(a1), w, h);
+
+                const zAvg = (p00.z + p10.z + p11.z + p01.z) * 0.25;
+                const shade = Math.max(0.25, Math.min(1, 0.55 + 0.45 * Math.cos(a0 + yaw)));
+
+                let fill: string;
+                let stroke: string;
+                if (isInner) {
+                  // Highlight throat zone in warm amber/guarana, bell in graphite-teal
+                  const throatDist = Math.abs(z0 + 0.25);
+                  if (throatDist < 0.18) {
+                    fill = `rgba(232, 74, 39, ${(0.35 + shade * 0.35).toFixed(2)})`;
+                    stroke = 'rgba(245, 183, 0, 0.78)';
+                  } else {
+                    fill = `rgba(31, 122, 76, ${(0.22 + shade * 0.32).toFixed(2)})`;
+                    stroke = 'rgba(39, 196, 184, 0.55)';
+                  }
+                } else {
+                  const g = Math.round(28 + shade * 44);
+                  fill = `rgba(${Math.round(g * 0.55)}, ${g + 12}, ${Math.round(g * 0.85)}, 0.82)`;
+                  stroke = 'rgba(245, 183, 0, 0.42)';
+                }
+
+                faces.push({ pts: [p00, p10, p11, p01], zAvg, fill, stroke });
+              }
+            }
+          };
+
+          addRevolution(outerRadius, false);
+          addRevolution(innerRadius, true);
+
+          // Cutaway wall caps so solid graphite thickness is clearly visible
+          if (cutaway) {
+            for (const capAngle of [startAngle, startAngle + maxAngle]) {
+              for (let i = 0; i < zSteps; i++) {
+                const z0 = -1.15 + (2.3 * i) / zSteps;
+                const z1 = -1.15 + (2.3 * (i + 1)) / zSteps;
+                const p0 = project(z0, innerRadius(z0) * Math.cos(capAngle), innerRadius(z0) * Math.sin(capAngle), w, h);
+                const p1 = project(z1, innerRadius(z1) * Math.cos(capAngle), innerRadius(z1) * Math.sin(capAngle), w, h);
+                const p2 = project(z1, outerRadius(z1) * Math.cos(capAngle), outerRadius(z1) * Math.sin(capAngle), w, h);
+                const p3 = project(z0, outerRadius(z0) * Math.cos(capAngle), outerRadius(z0) * Math.sin(capAngle), w, h);
+                faces.push({
+                  pts: [p0, p1, p2, p3],
+                  zAvg: (p0.z + p1.z + p2.z + p3.z) * 0.25 + 0.05,
+                  fill: 'rgba(245, 183, 0, 0.32)',
+                  stroke: 'rgba(245, 183, 0, 0.9)'
+                });
+              }
+            }
+          }
+
+          faces.sort((a, b) => a.zAvg - b.zAvg);
+
+          for (const f of faces) {
+            nctx.beginPath();
+            nctx.moveTo(f.pts[0].sx, f.pts[0].sy);
+            nctx.lineTo(f.pts[1].sx, f.pts[1].sy);
+            nctx.lineTo(f.pts[2].sx, f.pts[2].sy);
+            nctx.lineTo(f.pts[3].sx, f.pts[3].sy);
+            nctx.closePath();
+            nctx.fillStyle = f.fill;
+            nctx.fill();
+            nctx.strokeStyle = f.stroke;
+            nctx.lineWidth = 0.85;
+            nctx.stroke();
+          }
+
+          // Centerline & animated exhaust flow particles through throat
+          const cStart = project(-1.45, 0, 0, w, h);
+          const cEnd = project(1.5, 0, 0, w, h);
+          nctx.save();
+          nctx.setLineDash([4, 4]);
+          nctx.strokeStyle = 'rgba(39, 196, 184, 0.65)';
+          nctx.lineWidth = 1;
+          nctx.beginPath();
+          nctx.moveTo(cStart.sx, cStart.sy);
+          nctx.lineTo(cEnd.sx, cEnd.sy);
+          nctx.stroke();
+          nctx.restore();
+
+          for (let k = 0; k < 7; k++) {
+            const u = ((flowPhase + k / 7) % 1);
+            const zp = -1.2 + u * 2.6;
+            const rp = Math.min(innerRadius(Math.max(-1.15, Math.min(1.15, zp))) * 0.45, 0.28);
+            const ang = k * 1.9 + flowPhase * 4;
+            const pt = project(zp, rp * Math.cos(ang), rp * Math.sin(ang), w, h);
+            nctx.fillStyle = zp > -0.25 ? '#F5B700' : '#27C4B8';
+            nctx.beginPath();
+            nctx.arc(pt.sx, pt.sy, zp > -0.25 ? 2.6 : 2, 0, Math.PI * 2);
+            nctx.fill();
+          }
+
+          // Minimal CAD callout labels (Inlet, Throat A*, Exit Ae)
+          const labels = [
+            { z: -1.1, y: 1.08, text: 'INLET (M < 1)' },
+            { z: -0.25, y: 1.02, text: 'THROAT A* (M = 1)' },
+            { z: 1.12, y: 1.12, text: 'EXIT Ae (M > 1)' }
+          ];
+          nctx.font = '600 10px "IBM Plex Mono", monospace';
+          nctx.fillStyle = '#EDF2EC';
+          for (const lbl of labels) {
+            const p = project(lbl.z, lbl.y, 0, w, h);
+            nctx.fillText(lbl.text, p.sx - 38, p.sy);
+          }
+
+          if (cadAngleHud) {
+            const deg = ((Math.round((yaw * 180) / Math.PI) % 360) + 360) % 360;
+            cadAngleHud.textContent = `ROT: ${deg}°`;
+          }
+        }
+
+        const animateCad = () => {
+          if (autoSpin && !dragging) {
+            yaw += 0.011;
+          }
+          if (!reducedMotion) {
+            flowPhase += 0.012;
+          }
+          drawNozzleCad();
+          requestAnimationFrame(animateCad);
+        };
+        animateCad();
+
+        nozzleCanvas.addEventListener('pointerdown', (e) => {
+          dragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          nozzleCanvas.setPointerCapture(e.pointerId);
+        });
+        nozzleCanvas.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          yaw += (e.clientX - lastX) * 0.012;
+          pitch = Math.max(-1.1, Math.min(1.1, pitch + (e.clientY - lastY) * 0.01));
+          lastX = e.clientX;
+          lastY = e.clientY;
+        });
+        nozzleCanvas.addEventListener('pointerup', () => {
+          dragging = false;
+        });
+
+        cadCutawayBtn?.addEventListener('click', () => {
+          cutaway = !cutaway;
+          cadCutawayBtn.textContent = `Cutaway: ${cutaway ? 'ON' : 'OFF'}`;
+          cadCutawayBtn.classList.toggle('is-active', cutaway);
+        });
+        cadSpinBtn?.addEventListener('click', () => {
+          autoSpin = !autoSpin;
+          cadSpinBtn.textContent = `360° Spin: ${autoSpin ? 'ON' : 'OFF'}`;
+          cadSpinBtn.classList.toggle('is-active', autoSpin);
+        });
+      }
+    </script>
+  </body>
 </html>
