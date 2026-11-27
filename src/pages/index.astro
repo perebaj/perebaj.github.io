@@ -211,33 +211,6 @@ for (let c = 0; c < GH_COLS; c++) {
                                       );
                                     })}
 
-                                    {/* Crisp tooltip callout pointing to the 700-commit peak day */}
-                                    <g>
-                                      <rect
-                                        x={36 + GH_PEAK_COL * 12 - 46}
-                                        y={32 + GH_PEAK_ROW * 12 - 28}
-                                        width="102"
-                                        height="20"
-                                        rx="4"
-                                        fill="#071A13"
-                                      />
-                                      <polygon
-                                        points={`${36 + GH_PEAK_COL * 12 + 1},${32 + GH_PEAK_ROW * 12 - 8} ${36 + GH_PEAK_COL * 12 + 9},${32 + GH_PEAK_ROW * 12 - 8} ${36 + GH_PEAK_COL * 12 + 5},${32 + GH_PEAK_ROW * 12 - 2}`}
-                                        fill="#071A13"
-                                      />
-                                      <text
-                                        x={36 + GH_PEAK_COL * 12 + 5}
-                                        y={32 + GH_PEAK_ROW * 12 - 15}
-                                        text-anchor="middle"
-                                        fill="#F5B700"
-                                        font-family="IBM Plex Mono, monospace"
-                                        font-size="9.5"
-                                        font-weight="700"
-                                      >
-                                        700 commits
-                                      </text>
-                                    </g>
-
                                     {/* Legend */}
                                     <text x="536" y="125" fill="#57606a" font-family="IBM Plex Mono, monospace" font-size="8.5">Less</text>
                                     {['#9be9a8', '#40c463', '#30a14e', '#216e39', '#0b3d1e'].map((col, idx) => (
