@@ -69,7 +69,7 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
     paragraphs: [
       'Time flies so fast. This is me, 13 years old, on my first day at work.',
       'I worked at a local computer store — unlocking Android phones, formatting PCs, soldering components (mostly from burned-out power supplies), refilling printer ink cartridges, wiring networks, and whatever else walked through the door.',
-      'Crazy job. I made 100 bucks a month — just enough to buy my first computer after a few months of work. Back then I was addicted to reading Fórum Adrenaline; they always answered my questions. My first lines of code were trying to unlock phones and games, mostly in Java.'
+      'Crazy job. I made 100 bucks a month — just enough to buy my first computer after a few months of work. My first lines of code were trying to unlock phones and games, mostly in Java.'
     ],
     photos: [
       {
@@ -78,13 +78,6 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
         caption: 'Little Jojo on my first day at work — 2013, 13 years old.',
         focalY: 0.08,
         aspect: 'portrait'
-      }
-    ],
-    links: [
-      {
-        label: 'Fórum Adrenaline',
-        href: 'https://forum.adrenaline.com.br',
-        external: true
       }
     ]
   },
