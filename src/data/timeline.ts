@@ -394,10 +394,6 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
         label: 'Follow live notes in jjhandbook',
         href: 'https://github.com/perebaj/jjhandbook',
         external: true
-      },
-      {
-        label: 'Read the blog',
-        href: '/blog'
       }
     ],
     featuredDark: true
