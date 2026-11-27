@@ -83,8 +83,8 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
   },
   {
     id: 'high-school',
-    navLabel: 'High School',
-    period: 'Middle & High School',
+    navLabel: '2014–2016',
+    period: '2014 – 2016',
     title: 'Technical Computing & Science Olympiads',
     location: 'Brazil',
     paragraphs: [
