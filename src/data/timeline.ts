@@ -292,13 +292,9 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
     ],
     links: [
       {
-        label: 'TOPUS Projetos Aeroespaciais (LinkedIn)',
+        label: 'TOPUS Aerospace Projects (LinkedIn)',
         href: 'https://www.linkedin.com/company/topus-projetos-aeroespaciais/posts/?feedView=all',
         external: true
-      },
-      {
-        label: 'Designing Rockets — Part 1',
-        href: '/blog/designing-rockets-part1/'
       }
     ]
   },
