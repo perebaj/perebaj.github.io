@@ -207,7 +207,7 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
       {
         src: '/timeline/birdie-team.jpg',
         alt: 'Birdie team group photo with green AI detection box around Jonathan',
-        caption: 'Birdie team gathering — spot the intern-turned-partner.',
+        caption: 'Birdie team 2022',
         bbox: { x: 24.5, y: 41.5, w: 21.0, h: 42.0, label: 'jojo 0.99' }
       }
     ],
