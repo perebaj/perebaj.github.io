@@ -533,6 +533,24 @@ body {
   border-bottom: 0;
 }
 
+.subcard--wide {
+  grid-column: 1 / -1;
+}
+
+.olly-diagram {
+  width: calc(100% + 28px);
+  margin: -14px;
+  background: #071A13;
+  overflow-x: auto;
+}
+
+.olly-diagram svg {
+  display: block;
+  width: 100%;
+  min-width: 520px;
+  height: auto;
+}
+
 .gh-graph svg {
   display: block;
   width: 100%;
