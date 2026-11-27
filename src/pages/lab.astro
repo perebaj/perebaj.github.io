@@ -1,0 +1,274 @@
+---
+import { LAB_DOMAINS, LAB_PROJECTS, SHARED_BENCH } from '../data/lab';
+import '../styles/lab.css';
+
+const title = 'Lab — Jonathan (jojo)';
+const description =
+  '2027 hardware, robotics, reinforcement learning, and RF engineering build queue — spec sheets, tools, and bench progress.';
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+const domainCounts: Record<string, number> = { all: LAB_PROJECTS.length };
+for (const p of LAB_PROJECTS) {
+  domainCounts[p.domain] = (domainCounts[p.domain] || 0) + 1;
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=2" />
+    <link rel="apple-touch-icon" href="/favicon.png?v=2" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand-mark" href="/">
+        <span class="brand-led" aria-hidden="true"></span>
+        jojo
+      </a>
+
+      <nav class="site-links" aria-label="Primary">
+        <a href="/">Timeline</a>
+        <a href="/lab" class="is-current" aria-current="page">Lab</a>
+        <a href="https://github.com/perebaj" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/jjneno" target="_blank" rel="noreferrer">LinkedIn</a>
+      </nav>
+    </header>
+
+    <main class="lab-wrap">
+      <section class="lab-hero">
+        <p class="lab-eyebrow">BENCH OPEN // 2027 BUILD QUEUE</p>
+        <h1>Hardware &amp; Robotics Lab</h1>
+        <p>
+          Projects I’m building across analog electronics, RF, power control, autonomous flight, and
+          reinforcement learning. Ordered so each build reuses the bench instruments and skills of
+          the one before.
+        </p>
+      </section>
+
+      <div class="filter-bar" role="toolbar" aria-label="Filter projects by domain">
+        {
+          LAB_DOMAINS.map((d) => (
+            <button
+              type="button"
+              class={`filter-btn ${d.id === 'all' ? 'is-active' : ''}`}
+              data-filter={d.id}
+            >
+              {d.label} ({domainCounts[d.id] || 0})
+            </button>
+          ))
+        }
+      </div>
+
+      <section class="lab-grid" id="labGrid" aria-label="Lab projects">
+        {
+          LAB_PROJECTS.map((project) => (
+            <article class="spec-card" data-domain={project.domain}>
+              <div class="spec-card__strip" aria-hidden="true" />
+              <div class="spec-card__body">
+                <div class="spec-card__top">
+                  <span class="spec-card__meta">
+                    <span class="spec-card__dot" aria-hidden="true" />
+                    {project.code} · {project.domainLabel} · {project.status}
+                  </span>
+
+                  <svg class="spec-card__icon" viewBox="0 0 68 22" aria-hidden="true">
+                    {project.icon === 'sine' && (
+                      <path
+                        d="M 2 11 Q 10 2 18 11 T 34 11 T 50 11 T 66 11"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      />
+                    )}
+                    {project.icon === 'pwm' && (
+                      <path
+                        d="M 2 16 H 10 V 5 H 18 V 16 H 24 V 5 H 36 V 16 H 44 V 5 H 52 V 16 H 66"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.9"
+                      />
+                    )}
+                    {project.icon === 'hairpin' && (
+                      <path
+                        d="M 6 17 V 5 H 18 V 17 M 25 5 V 17 H 37 V 5 M 44 17 V 5 H 56 V 17"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      />
+                    )}
+                    {project.icon === 'bldc' && (
+                      <g fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M 4 11 Q 14 2 24 11 T 44 11 T 64 11" />
+                        <path d="M 4 15 Q 14 6 24 15 T 44 15 T 64 15" opacity="0.45" />
+                      </g>
+                    )}
+                    {project.icon === 'pendulum' && (
+                      <g fill="none" stroke="currentColor" stroke-width="1.9">
+                        <line x1="12" y1="18" x2="56" y2="18" />
+                        <rect x="28" y="14" width="12" height="5" fill="currentColor" />
+                        <path d="M 34 14 L 40 7 L 48 3" />
+                        <circle cx="40" cy="7" r="2" fill="currentColor" />
+                        <circle cx="48" cy="3" r="2" fill="currentColor" />
+                      </g>
+                    )}
+                    {project.icon === 'quad' && (
+                      <g fill="none" stroke="currentColor" stroke-width="1.8">
+                        <line x1="18" y1="5" x2="50" y2="17" />
+                        <line x1="50" y1="5" x2="18" y2="17" />
+                        <circle cx="18" cy="5" r="3" />
+                        <circle cx="50" cy="5" r="3" />
+                        <circle cx="18" cy="17" r="3" />
+                        <circle cx="50" cy="17" r="3" />
+                      </g>
+                    )}
+                    {project.icon === 'cnc' && (
+                      <g fill="none" stroke="currentColor" stroke-width="1.8">
+                        <rect x="12" y="16" width="44" height="3" />
+                        <path d="M 20 16 V 5 H 48 V 16" />
+                        <line x1="34" y1="5" x2="34" y2="13" />
+                      </g>
+                    )}
+                    {project.icon === 'drone-sim' && (
+                      <g fill="none" stroke="currentColor" stroke-width="1.7">
+                        <rect x="22" y="3" width="24" height="16" stroke-dasharray="3 2" />
+                        <circle cx="34" cy="11" r="4" />
+                        <line x1="34" y1="4" x2="34" y2="18" />
+                        <line x1="27" y1="11" x2="41" y2="11" />
+                      </g>
+                    )}
+                    {project.icon === 'rl-stand' && (
+                      <g fill="none" stroke="currentColor" stroke-width="1.8">
+                        <line x1="8" y1="18" x2="60" y2="18" />
+                        <path d="M 18 17 L 30 14" opacity="0.45" />
+                        <path d="M 38 17 L 42 5" />
+                        <circle cx="42" cy="5" r="2.2" fill="currentColor" />
+                        <path d="M 24 11 Q 32 3 38 7" stroke-dasharray="2 2" />
+                      </g>
+                    )}
+                    {project.icon === 'laser' && (
+                      <g fill="none" stroke="currentColor" stroke-width="1.8">
+                        <line x1="6" y1="4" x2="62" y2="4" opacity="0.35" />
+                        <path d="M 10 18 L 34 5 L 58 18" />
+                        <circle cx="34" cy="5" r="2" fill="currentColor" />
+                      </g>
+                    )}
+                    {project.icon === 'rfid' && (
+                      <g fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M 26 7 Q 34 11 26 15" />
+                        <path d="M 32 4 Q 44 11 32 18" />
+                        <path d="M 38 2 Q 54 11 38 20" opacity="0.55" />
+                        <circle cx="20" cy="11" r="2.5" fill="currentColor" />
+                      </g>
+                    )}
+                  </svg>
+                </div>
+
+                <h2>{project.title}</h2>
+                <p class="spec-card__summary">{project.summary}</p>
+
+                <div class="spec-card__tags">
+                  {project.software.map((sw) => (
+                    <span class="spec-tag">{sw}</span>
+                  ))}
+                </div>
+
+                <details class="spec-drawer">
+                  <summary>Details &amp; Bench Notes</summary>
+                  <div class="spec-drawer__content">
+                    <p class="spec-row">
+                      <strong>New skill:</strong>
+                      {project.newSkill}
+                    </p>
+                    <p class="spec-row">
+                      <strong>Hardware:</strong>
+                      {project.hardware}
+                    </p>
+                    <p class="spec-row">
+                      <strong>Bench note:</strong>
+                      {project.note}
+                    </p>
+                    {project.link && (
+                      <a
+                        class="spec-ext-link"
+                        href={project.link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {project.link.label} ↗
+                      </a>
+                    )}
+                  </div>
+                </details>
+              </div>
+            </article>
+          ))
+        }
+      </section>
+
+      <section class="bench-core" aria-label="Shared bench equipment">
+        <div class="bench-core__head">
+          <h2>SHARED BENCH CORE</h2>
+          <span>BUY ONCE · REUSED ACROSS EVERY BUILD</span>
+        </div>
+        <div class="bench-tools">
+          {
+            SHARED_BENCH.map((tool) => (
+              <div class="bench-tool">
+                <p class="bench-tool__name">{tool.name}</p>
+                <p class="bench-tool__pick">{tool.pick}</p>
+                <p class="bench-tool__role">{tool.role}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Jonathan (jojo) · future seems so good</span>
+        <div class="footer-links">
+          <a href="/">Timeline</a>
+          <a href="/lab">Lab</a>
+          <a href="https://github.com/perebaj" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://github.com/perebaj/jjhandbook" target="_blank" rel="noreferrer">
+            jjhandbook
+          </a>
+          <a href="https://www.linkedin.com/in/jjneno" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+      const cards = document.querySelectorAll<HTMLElement>('.spec-card');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.filter || 'all';
+          buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
+          cards.forEach((card) => {
+            const show = target === 'all' || card.dataset.domain === target;
+            card.classList.toggle('is-hidden', !show);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
