@@ -154,7 +154,8 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
       {
         src: '/timeline/ufscar-day1.jpg',
         alt: 'Jonathan with his parents and brother on his first day at UFSCar with ENC painted on his forehead',
-        caption: 'Acceptance day at UFSCar with mom, dad, and my brother.'
+        caption: 'Acceptance day at UFSCar with mom, dad, and my brother.',
+        bbox: { x: 32.0, y: 32.0, w: 29.0, h: 66.0, label: 'jojo 0.99' }
       }
     ]
   },
@@ -177,12 +178,14 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
       {
         src: '/timeline/republica-crew.jpg',
         alt: 'The student house crew in front of their monitors',
-        caption: 'ma boys'
+        caption: 'ma boys',
+        bbox: { x: 30.0, y: 41.0, w: 19.0, h: 55.5, label: 'jojo 0.99' }
       },
       {
         src: '/timeline/republica-couch.jpg',
         alt: 'Hanging out on the couch after hacking sessions',
-        caption: 'rolling stones nerd version'
+        caption: 'rolling stones nerd version',
+        bbox: { x: 54.5, y: 40.0, w: 41.5, h: 58.0, label: 'jojo 0.97' }
       }
     ]
   },
@@ -352,13 +355,15 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
         src: '/timeline/ollygarden-team-2.jpg',
         alt: 'OllyGarden founding team at the booth in green overalls',
         caption: 'OllyGarden founding team at the booth — ingest, analyze, score, fix.',
-        focalY: 0.35
+        focalY: 0.35,
+        bbox: { x: 59.5, y: 25.0, w: 21.0, h: 68.5, label: 'jojo 0.99' }
       },
       {
         src: '/timeline/ollygarden-team-1.jpg',
         alt: 'OllyGarden founding team dinner together',
         caption: 'Team dinner with the OllyGarden founding crew.',
-        focalY: 0.55
+        focalY: 0.55,
+        bbox: { x: 28.5, y: 30.5, w: 17.5, h: 25.0, label: 'jojo 0.98' }
       }
     ],
     links: [
