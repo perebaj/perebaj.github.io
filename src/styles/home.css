@@ -902,8 +902,13 @@ body {
   align-items: stretch;
 }
 
+.cad-grid--two {
+  grid-template-columns: 1.35fr 1fr;
+}
+
 @media (max-width: 900px) {
-  .cad-grid {
+  .cad-grid,
+  .cad-grid--two {
     grid-template-columns: 1fr;
   }
 }
@@ -933,6 +938,66 @@ body {
 .eq-block {
   border-left: 3px solid var(--sol);
   padding-left: 10px;
+}
+
+.eq-block--coral {
+  border-left-color: var(--guarana);
+}
+
+.eq-block--teal {
+  border-left-color: var(--ceu);
+}
+
+.heat-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.heat-row {
+  display: grid;
+  grid-template-columns: 64px 1fr 68px;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--areia);
+}
+
+.heat-row--winner .heat-row__name,
+.heat-row--winner .heat-row__val {
+  color: var(--sol);
+  font-weight: 700;
+}
+
+.heat-row__track {
+  height: 10px;
+  background: var(--mata);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.heat-row__fill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.heat-row__fill--al {
+  background: var(--folha);
+}
+
+.heat-row__fill--st {
+  background: var(--ceu);
+}
+
+.heat-row__fill--gr {
+  background: var(--guarana);
+}
+
+.heat-row__val {
+  text-align: right;
+  white-space: nowrap;
 }
 
 .eq-block__label {

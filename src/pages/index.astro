@@ -600,27 +600,7 @@ for (let c = 0; c < GH_COLS; c++) {
                           </button>
                         </div>
                       </div>
-                      <div class="cad-grid">
-                        <div class="cad-panel">
-                          <div class="eq-block">
-                            <p class="eq-block__label">Choked Throat</p>
-                            <p class="eq-block__math">M* = 1.0 &nbsp;at&nbsp; A = A*</p>
-                            <p class="eq-block__note">
-                              Flow accelerates from subsonic (M &lt; 1) in the converging cone to sonic
-                              at the throat, then supersonic (M &gt; 1) in the diverging bell.
-                            </p>
-                          </div>
-                          <div class="eq-block">
-                            <p class="eq-block__label">Area–Mach Relation</p>
-                            <p class="eq-block__math">
-                              A / A* = (1/M) · [ (2/(γ+1)) · (1 + ((γ−1)/2)M²) ]^((γ+1)/(2(γ−1)))
-                            </p>
-                            <p class="eq-block__note">
-                              Expansion ratio ε = Aₑ / A* sets exhaust Mach number and pressure match.
-                            </p>
-                          </div>
-                        </div>
-
+                      <div class="cad-grid cad-grid--two">
                         <div class="cad-viewport">
                           <canvas
                             id="nozzleCadCanvas"
@@ -636,19 +616,46 @@ for (let c = 0; c < GH_COLS; c++) {
 
                         <div class="cad-panel cad-panel--right">
                           <div class="eq-block">
-                            <p class="eq-block__label">Rocket Thrust</p>
-                            <p class="eq-block__math">F = ṁ · vₑ + (pₑ − pₐ) · Aₑ</p>
+                            <p class="eq-block__label">Material Selection · Bench Tested</p>
+                            <p class="eq-block__math">Isostatic Graphite (~3,900 K)</p>
                             <p class="eq-block__note">
-                              Converts chamber thermal energy into exhaust kinetic momentum and pressure
-                              thrust.
+                              Chosen directly from hot-fire tests — handles extreme chamber heat
+                              without eroding at the throat.
                             </p>
                           </div>
-                          <div class="eq-block">
-                            <p class="eq-block__label">Specific Impulse &amp; Material</p>
-                            <p class="eq-block__math">Iₛₚ = F / (ṁ · g₀)</p>
+
+                          <div class="eq-block eq-block--coral">
+                            <p class="eq-block__label">Heat Limit Comparison</p>
+                            <div class="heat-bars">
+                              <div class="heat-row">
+                                <span class="heat-row__name">Aluminum</span>
+                                <div class="heat-row__track">
+                                  <div class="heat-row__fill heat-row__fill--al" style="width: 24%" />
+                                </div>
+                                <span class="heat-row__val">~930 K</span>
+                              </div>
+                              <div class="heat-row">
+                                <span class="heat-row__name">Steel</span>
+                                <div class="heat-row__track">
+                                  <div class="heat-row__fill heat-row__fill--st" style="width: 44%" />
+                                </div>
+                                <span class="heat-row__val">~1,700 K</span>
+                              </div>
+                              <div class="heat-row heat-row--winner">
+                                <span class="heat-row__name">Graphite</span>
+                                <div class="heat-row__track">
+                                  <div class="heat-row__fill heat-row__fill--gr" style="width: 100%" />
+                                </div>
+                                <span class="heat-row__val">~3,900 K ✓</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="eq-block eq-block--teal">
+                            <p class="eq-block__label">Why It Won Our Tests</p>
                             <p class="eq-block__note">
-                              Machined isostatic graphite (~3900 K sublimation) resists throat erosion
-                              during hybrid burns.
+                              The narrow throat takes the peak thermal load. Holding its geometry
+                              intact keeps hybrid motor thrust steady across the burn.
                             </p>
                           </div>
                         </div>
