@@ -25,7 +25,7 @@ export interface TimelineVideo {
 export interface ResearchTrack {
   title?: string;
   description?: string;
-  art?: 'network' | 'retina' | 'legal' | 'bert' | 'crawler' | 'analytics' | 'github' | 'ollygarden-arch';
+  art?: 'network' | 'retina' | 'legal' | 'bert' | 'crawler' | 'analytics' | 'github';
 }
 
 export interface TimelineLink {
@@ -369,9 +369,6 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
     researchTracks: [
       {
         art: 'github'
-      },
-      {
-        art: 'ollygarden-arch'
       }
     ],
     photos: [
