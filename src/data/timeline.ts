@@ -161,9 +161,9 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
   },
   {
     id: 'republica',
-    navLabel: 'Student House',
+    navLabel: 'A República',
     period: '2019 – 2023',
-    title: 'The Student House (República)',
+    title: 'A República',
     location: 'São Carlos, SP',
     paragraphs: [
       'I helped found a student house (república) in São Carlos with friends from Computer Engineering. We turned the living room into our own engineering lab — wooden trestle desks, monitors side by side, power strips everywhere, and a chalkboard on the wall.',
