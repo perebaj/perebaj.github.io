@@ -6,6 +6,29 @@ const title = 'Jonathan (jojo) — future seems so good';
 const description =
   'Distributed systems engineer today, heading back to the hardware & robotics bench in 2027. Projects, stories, and notes.';
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+// Realistic 52-week GitHub contribution graph data (every day filled + 700-commit peak day)
+const GH_COLS = 52;
+const GH_ROWS = 7;
+const GH_PEAK_COL = 36;
+const GH_PEAK_ROW = 3;
+// GitHub light-theme authentic greens + darkest emerald for the 700-commit peak
+const GH_SHADES = ['#9be9a8', '#40c463', '#30a14e', '#216e39'];
+const GH_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const ghCells: { col: number; row: number; fill: string; isPeak: boolean }[] = [];
+for (let c = 0; c < GH_COLS; c++) {
+  for (let r = 0; r < GH_ROWS; r++) {
+    const isPeak = c === GH_PEAK_COL && r === GH_PEAK_ROW;
+    const h = (c * 17 + r * 31 + ((c * 7) ^ (r * 13))) % 10;
+    const shadeIdx = h < 2 ? 0 : h < 5 ? 1 : h < 8 ? 2 : 3;
+    ghCells.push({
+      col: c,
+      row: r,
+      fill: isPeak ? '#0b3d1e' : GH_SHADES[shadeIdx],
+      isPeak
+    });
+  }
+}
 ---
 
 <!doctype html>
@@ -119,14 +142,87 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
                         <div class="subgrid">
                           {chapter.researchTracks.map((track) => (
                             <div class="subcard">
-                              {track.art && (
-                                <canvas
-                                  class="subcard__art"
-                                  data-research-art={track.art}
-                                  width={track.art === 'github' ? '392' : '280'}
-                                  height="112"
-                                  aria-hidden="true"
-                                />
+                              {track.art === 'github' ? (
+                                <div class="gh-graph" aria-label="GitHub contribution graph with every day green and one 700-commit peak day">
+                                  <svg viewBox="0 0 680 132" role="img" aria-hidden="true">
+                                    <rect x="0" y="0" width="680" height="132" fill="#f6f8fa" />
+                                    {GH_MONTHS.map((m, idx) => (
+                                      <text
+                                        x={36 + idx * 53}
+                                        y="24"
+                                        fill="#57606a"
+                                        font-family="IBM Plex Mono, monospace"
+                                        font-size="9"
+                                      >
+                                        {m}
+                                      </text>
+                                    ))}
+                                    <text x="8" y="51" fill="#57606a" font-family="IBM Plex Mono, monospace" font-size="8.5">Mon</text>
+                                    <text x="8" y="75" fill="#57606a" font-family="IBM Plex Mono, monospace" font-size="8.5">Wed</text>
+                                    <text x="8" y="99" fill="#57606a" font-family="IBM Plex Mono, monospace" font-size="8.5">Fri</text>
+
+                                    {ghCells.map((cell) => {
+                                      const cx = 36 + cell.col * 12;
+                                      const cy = 32 + cell.row * 12;
+                                      return (
+                                        <rect
+                                          x={cx}
+                                          y={cy}
+                                          width="9.5"
+                                          height="9.5"
+                                          rx="2"
+                                          fill={cell.fill}
+                                          stroke={cell.isPeak ? '#071A13' : 'rgba(27,31,35,0.06)'}
+                                          stroke-width={cell.isPeak ? '1.4' : '0.8'}
+                                        />
+                                      );
+                                    })}
+
+                                    {/* Crisp tooltip callout pointing to the 700-commit peak day */}
+                                    <g>
+                                      <rect
+                                        x={36 + GH_PEAK_COL * 12 - 46}
+                                        y={32 + GH_PEAK_ROW * 12 - 28}
+                                        width="102"
+                                        height="20"
+                                        rx="4"
+                                        fill="#071A13"
+                                      />
+                                      <polygon
+                                        points={`${36 + GH_PEAK_COL * 12 + 1},${32 + GH_PEAK_ROW * 12 - 8} ${36 + GH_PEAK_COL * 12 + 9},${32 + GH_PEAK_ROW * 12 - 8} ${36 + GH_PEAK_COL * 12 + 5},${32 + GH_PEAK_ROW * 12 - 2}`}
+                                        fill="#071A13"
+                                      />
+                                      <text
+                                        x={36 + GH_PEAK_COL * 12 + 5}
+                                        y={32 + GH_PEAK_ROW * 12 - 15}
+                                        text-anchor="middle"
+                                        fill="#F5B700"
+                                        font-family="IBM Plex Mono, monospace"
+                                        font-size="9.5"
+                                        font-weight="700"
+                                      >
+                                        700 commits
+                                      </text>
+                                    </g>
+
+                                    {/* Legend */}
+                                    <text x="536" y="125" fill="#57606a" font-family="IBM Plex Mono, monospace" font-size="8.5">Less</text>
+                                    {['#9be9a8', '#40c463', '#30a14e', '#216e39', '#0b3d1e'].map((col, idx) => (
+                                      <rect x={562 + idx * 12} y="117" width="9" height="9" rx="2" fill={col} />
+                                    ))}
+                                    <text x="626" y="125" fill="#57606a" font-family="IBM Plex Mono, monospace" font-size="8.5">More</text>
+                                  </svg>
+                                </div>
+                              ) : (
+                                track.art && (
+                                  <canvas
+                                    class="subcard__art"
+                                    data-research-art={track.art}
+                                    width="280"
+                                    height="112"
+                                    aria-hidden="true"
+                                  />
+                                )
                               )}
                               <h4>{track.title}</h4>
                               <p>{track.description}</p>
@@ -1152,66 +1248,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
             else ctx.lineTo(x, y);
           });
           ctx.stroke();
-        },
-        github(ctx, w, h, t) {
-          // Crisp light GitHub contribution canvas so every green square pops
-          ctx.fillStyle = '#EDF2EC';
-          ctx.fillRect(0, 0, w, h);
-
-          const cols = 28;
-          const rows = 7;
-          const padX = w * 0.04;
-          const padTop = h * 0.24;
-          const padBot = h * 0.1;
-          const gridW = w - padX * 2;
-          const gridH = h - padTop - padBot;
-          const stepX = gridW / cols;
-          const stepY = gridH / rows;
-          const cell = Math.max(2, Math.min(stepX, stepY) * 0.76);
-          const offX = padX + (gridW - stepX * cols) * 0.5;
-
-          const peakCol = 19;
-          const peakRow = 3;
-
-          // Every single day filled in shades of green
-          const shades = ['#27C4B8', '#239E8A', '#1F7A4C', '#18633D'];
-          for (let c = 0; c < cols; c++) {
-            for (let r = 0; r < rows; r++) {
-              const x = offX + c * stepX + (stepX - cell) * 0.5;
-              const y = padTop + r * stepY + (stepY - cell) * 0.5;
-              if (c === peakCol && r === peakRow) continue;
-              const hash = (c * 13 + r * 7 + (c ^ r) * 3) % shades.length;
-              ctx.fillStyle = shades[hash];
-              ctx.fillRect(x, y, cell, cell);
-            }
-          }
-
-          // Peak day: darkest green (#071A13) with pulsing gold highlight ring
-          const px = offX + peakCol * stepX + (stepX - cell) * 0.5;
-          const py = padTop + peakRow * stepY + (stepY - cell) * 0.5;
-          ctx.fillStyle = '#071A13';
-          ctx.fillRect(px - 1, py - 1, cell + 2, cell + 2);
-          ctx.strokeStyle = Math.floor(t) % 2 === 0 ? '#F5B700' : '#E84A27';
-          ctx.lineWidth = Math.max(1.2, cell * 0.24);
-          ctx.strokeRect(px - 1.5, py - 1.5, cell + 3, cell + 3);
-
-          // Callout pointer line + dark tooltip pill above the 700-commit day
-          const tipW = w * 0.24;
-          const tipH = h * 0.16;
-          const tipX = Math.min(w - padX - tipW, Math.max(padX, px + cell * 0.5 - tipW * 0.5));
-          const tipY = h * 0.04;
-          ctx.strokeStyle = '#071A13';
-          ctx.lineWidth = Math.max(1, cell * 0.18);
-          ctx.beginPath();
-          ctx.moveTo(px + cell * 0.5, py - 2);
-          ctx.lineTo(px + cell * 0.5, tipY + tipH);
-          ctx.stroke();
-
-          ctx.fillStyle = '#071A13';
-          ctx.fillRect(tipX, tipY, tipW, tipH);
-          // Gold indicator bar inside tooltip
-          ctx.fillStyle = '#F5B700';
-          ctx.fillRect(tipX + tipW * 0.1, tipY + tipH * 0.32, tipW * 0.8, tipH * 0.36);
         }
       };
 

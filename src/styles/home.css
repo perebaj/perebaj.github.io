@@ -520,6 +520,21 @@ body {
   background: var(--mata-deep);
 }
 
+.gh-graph {
+  width: calc(100% + 28px);
+  margin: -14px -14px 12px;
+  border-bottom: 2px solid var(--mata);
+  background: #f6f8fa;
+  overflow-x: auto;
+}
+
+.gh-graph svg {
+  display: block;
+  width: 100%;
+  min-width: 440px;
+  height: auto;
+}
+
 .subcard h4 {
   font-family: var(--font-display);
   font-size: 1.05rem;
