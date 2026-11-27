@@ -433,6 +433,10 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
     ],
     links: [
       {
+        label: 'Explore the Hardware & Robotics Lab →',
+        href: '/lab'
+      },
+      {
         label: 'Follow live notes in jjhandbook',
         href: 'https://github.com/perebaj/jjhandbook',
         external: true

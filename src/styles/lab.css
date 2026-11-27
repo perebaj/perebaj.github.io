@@ -261,6 +261,15 @@ body {
   background: var(--accent);
 }
 
+.spec-card__art {
+  width: 100%;
+  height: 112px;
+  display: block;
+  background: var(--ink-deep);
+  border-bottom: 2px solid var(--ink);
+  image-rendering: pixelated;
+}
+
 .spec-card__body {
   padding: 16px 18px 18px;
   display: flex;
@@ -401,82 +410,6 @@ body {
   color: var(--accent-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-/* Shared Bench Core Section */
-.bench-core {
-  margin-top: 36px;
-  background: var(--ink-deep);
-  color: var(--paper);
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--shadow-warm);
-  padding: 20px 22px;
-}
-
-.bench-core__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-  border-bottom: 1px solid rgba(244, 241, 234, 0.16);
-  padding-bottom: 10px;
-}
-
-.bench-core__head h2 {
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--sol);
-  margin: 0;
-  letter-spacing: 0.04em;
-}
-
-.bench-core__head span {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--ceu);
-}
-
-.bench-tools {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-@media (max-width: 780px) {
-  .bench-tools {
-    grid-template-columns: 1fr;
-  }
-}
-
-.bench-tool {
-  background: var(--ink);
-  border: 1px solid rgba(39, 196, 184, 0.25);
-  padding: 12px;
-}
-
-.bench-tool__name {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--ceu);
-  text-transform: uppercase;
-  margin: 0 0 4px;
-}
-
-.bench-tool__pick {
-  font-family: var(--font-display);
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin: 0 0 4px;
-}
-
-.bench-tool__role {
-  font-size: 0.8rem;
-  color: rgba(244, 241, 234, 0.78);
-  margin: 0;
 }
 
 /* Footer */

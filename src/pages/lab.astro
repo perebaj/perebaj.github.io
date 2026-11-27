@@ -1,5 +1,5 @@
 ---
-import { LAB_DOMAINS, LAB_PROJECTS, SHARED_BENCH } from '../data/lab';
+import { LAB_DOMAINS, LAB_PROJECTS } from '../data/lab';
 import '../styles/lab.css';
 
 const title = 'Lab — Jonathan (jojo)';
@@ -52,12 +52,12 @@ for (const p of LAB_PROJECTS) {
 
     <main class="lab-wrap">
       <section class="lab-hero">
-        <p class="lab-eyebrow">BENCH OPEN // 2027 BUILD QUEUE</p>
+        <p class="lab-eyebrow">BENCH OPEN // ORDERED BY DIFFICULTY (LVL 1 → LVL 5)</p>
         <h1>Hardware &amp; Robotics Lab</h1>
         <p>
           Projects I’m building across analog electronics, RF, power control, autonomous flight, and
-          reinforcement learning. Ordered so each build reuses the bench instruments and skills of
-          the one before.
+          reinforcement learning — ordered from easiest to hardest as each build compounds the
+          skills of the one before.
         </p>
       </section>
 
@@ -80,11 +80,18 @@ for (const p of LAB_PROJECTS) {
           LAB_PROJECTS.map((project) => (
             <article class="spec-card" data-domain={project.domain}>
               <div class="spec-card__strip" aria-hidden="true" />
+              <canvas
+                class="spec-card__art"
+                data-lab-art={project.icon}
+                width="340"
+                height="104"
+                aria-hidden="true"
+              />
               <div class="spec-card__body">
                 <div class="spec-card__top">
                   <span class="spec-card__meta">
                     <span class="spec-card__dot" aria-hidden="true" />
-                    {project.code} · {project.domainLabel} · {project.status}
+                    {project.code} · LVL {project.difficulty}/5 · {project.domainLabel} · {project.status}
                   </span>
 
                   <svg class="spec-card__icon" viewBox="0 0 68 22" aria-hidden="true">
@@ -220,24 +227,6 @@ for (const p of LAB_PROJECTS) {
           ))
         }
       </section>
-
-      <section class="bench-core" aria-label="Shared bench equipment">
-        <div class="bench-core__head">
-          <h2>SHARED BENCH CORE</h2>
-          <span>BUY ONCE · REUSED ACROSS EVERY BUILD</span>
-        </div>
-        <div class="bench-tools">
-          {
-            SHARED_BENCH.map((tool) => (
-              <div class="bench-tool">
-                <p class="bench-tool__name">{tool.name}</p>
-                <p class="bench-tool__pick">{tool.pick}</p>
-                <p class="bench-tool__role">{tool.role}</p>
-              </div>
-            ))
-          }
-        </div>
-      </section>
     </main>
 
     <footer class="site-footer">
@@ -269,6 +258,675 @@ for (const p of LAB_PROJECTS) {
           });
         });
       });
+
+      // Floyd-Steinberg error-diffusion dithering with Euclidean-distance palette matching
+      const PALETTE: [number, number, number][] = [
+        [7, 26, 19],
+        [12, 41, 30],
+        [31, 122, 76],
+        [15, 139, 141],
+        [39, 196, 184],
+        [217, 155, 0],
+        [245, 183, 0],
+        [232, 74, 39],
+        [244, 241, 234]
+      ];
+
+      function nearestColor(r: number, g: number, b: number): [number, number, number] {
+        let best = PALETTE[0];
+        let bestDist = Infinity;
+        for (let i = 0; i < PALETTE.length; i++) {
+          const c = PALETTE[i];
+          const dr = r - c[0];
+          const dg = g - c[1];
+          const db = b - c[2];
+          const d = dr * dr + dg * dg + db * db;
+          if (d < bestDist) {
+            bestDist = d;
+            best = c;
+          }
+        }
+        return best;
+      }
+
+      const PIXEL_SIZE = 2;
+      const offCanvas = document.createElement('canvas');
+      const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
+
+      function renderFloydSteinberg(
+        canvas: HTMLCanvasElement,
+        draw: (ctx: CanvasRenderingContext2D, w: number, h: number, t: number) => void,
+        t: number
+      ) {
+        const ctx = canvas.getContext('2d');
+        if (!ctx || !offCtx) return;
+        const w = canvas.width;
+        const h = canvas.height;
+        const sw = Math.floor(w / PIXEL_SIZE);
+        const sh = Math.floor(h / PIXEL_SIZE);
+
+        if (offCanvas.width !== sw || offCanvas.height !== sh) {
+          offCanvas.width = sw;
+          offCanvas.height = sh;
+        }
+
+        offCtx.clearRect(0, 0, sw, sh);
+        draw(offCtx, sw, sh, t);
+
+        const img = offCtx.getImageData(0, 0, sw, sh);
+        const src = img.data;
+        const buf = new Float32Array(src.length);
+        for (let i = 0; i < src.length; i++) buf[i] = src[i];
+
+        for (let y = 0; y < sh; y++) {
+          for (let x = 0; x < sw; x++) {
+            const idx = (y * sw + x) * 4;
+            const oldR = buf[idx];
+            const oldG = buf[idx + 1];
+            const oldB = buf[idx + 2];
+            const c = nearestColor(oldR, oldG, oldB);
+            src[idx] = c[0];
+            src[idx + 1] = c[1];
+            src[idx + 2] = c[2];
+            src[idx + 3] = 255;
+
+            const er = oldR - c[0];
+            const eg = oldG - c[1];
+            const eb = oldB - c[2];
+
+            if (x + 1 < sw) {
+              const ni = idx + 4;
+              buf[ni] += er * (7 / 16);
+              buf[ni + 1] += eg * (7 / 16);
+              buf[ni + 2] += eb * (7 / 16);
+            }
+            if (y + 1 < sh) {
+              if (x > 0) {
+                const ni = ((y + 1) * sw + (x - 1)) * 4;
+                buf[ni] += er * (3 / 16);
+                buf[ni + 1] += eg * (3 / 16);
+                buf[ni + 2] += eb * (3 / 16);
+              }
+              {
+                const ni = ((y + 1) * sw + x) * 4;
+                buf[ni] += er * (5 / 16);
+                buf[ni + 1] += eg * (5 / 16);
+                buf[ni + 2] += eb * (5 / 16);
+              }
+              if (x + 1 < sw) {
+                const ni = ((y + 1) * sw + (x + 1)) * 4;
+                buf[ni] += er * (1 / 16);
+                buf[ni + 1] += eg * (1 / 16);
+                buf[ni + 2] += eb * (1 / 16);
+              }
+            }
+          }
+        }
+
+        offCtx.putImageData(img, 0, 0);
+        ctx.imageSmoothingEnabled = false;
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(offCanvas, 0, 0, sw, sh, 0, 0, w, h);
+      }
+
+      type SceneFn = (ctx: CanvasRenderingContext2D, w: number, h: number, t: number) => void;
+
+      const labScenes: Record<string, SceneFn> = {
+        // 01: Analog Guitar Pedal — clean sine clipping into warm Fuzz wave + pulsing LED
+        sine(ctx, w, h, t) {
+          const g = ctx.createRadialGradient(w * 0.5, h * 0.5, 4, w * 0.5, h * 0.5, w * 0.55);
+          g.addColorStop(0, '#3a2a05');
+          g.addColorStop(1, '#071A13');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.strokeStyle = '#1F7A4C';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(0, h * 0.5);
+          ctx.lineTo(w, h * 0.5);
+          ctx.stroke();
+
+          // Original input sine
+          ctx.strokeStyle = 'rgba(39, 196, 184, 0.5)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 2) {
+            const y = h * 0.5 + Math.sin(x * 0.11 - t * 2.4) * (h * 0.36);
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          // Hard-clipped fuzz output wave
+          const clip = h * (0.22 + 0.05 * Math.sin(t * 1.1));
+          ctx.strokeStyle = '#F5B700';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 2) {
+            const raw = Math.sin(x * 0.11 - t * 2.4) * (h * 0.44);
+            const y = h * 0.5 + Math.max(-clip, Math.min(clip, raw));
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          // Stompbox LED
+          ctx.fillStyle = Math.sin(t * 4) > 0 ? '#E84A27' : '#F5B700';
+          ctx.beginPath();
+          ctx.arc(w * 0.9, h * 0.22, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        },
+
+        // 02: Class D Amplifier — high-freq PWM switching filtered into smooth audio wave
+        pwm(ctx, w, h, t) {
+          const g = ctx.createLinearGradient(0, 0, w, h);
+          g.addColorStop(0, '#0C291E');
+          g.addColorStop(1, '#071A13');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+
+          // Left half: PWM switching carrier
+          ctx.strokeStyle = '#F5B700';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          const mid = w * 0.52;
+          for (let x = 4; x < mid; x += 8) {
+            const mod = 0.5 + 0.36 * Math.sin(x * 0.08 - t * 2.2);
+            const highW = 8 * mod;
+            ctx.moveTo(x, h * 0.78);
+            ctx.lineTo(x, h * 0.22);
+            ctx.lineTo(x + highW, h * 0.22);
+            ctx.lineTo(x + highW, h * 0.78);
+            ctx.lineTo(x + 8, h * 0.78);
+          }
+          ctx.stroke();
+
+          // LC Filter block divider
+          ctx.fillStyle = '#1F7A4C';
+          ctx.fillRect(mid - 2, h * 0.14, 5, h * 0.72);
+
+          // Right half: Smooth filtered audio sine
+          ctx.strokeStyle = '#27C4B8';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          for (let x = mid + 6; x <= w - 4; x += 2) {
+            const y = h * 0.5 + Math.sin(x * 0.1 - t * 2.2) * (h * 0.3);
+            if (x === mid + 6) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        },
+
+        // 03: Geometric RF Filter — hairpin microstrip copper resonators with traveling EM pulse
+        hairpin(ctx, w, h, t) {
+          const g = ctx.createRadialGradient(w * 0.5, h * 0.5, 4, w * 0.5, h * 0.5, w * 0.6);
+          g.addColorStop(0, '#183C2C');
+          g.addColorStop(1, '#071A13');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+
+          // Input & output 50-ohm microstrip feedlines
+          ctx.strokeStyle = '#D99B00';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(4, h * 0.5);
+          ctx.lineTo(w * 0.16, h * 0.5);
+          ctx.moveTo(w * 0.84, h * 0.5);
+          ctx.lineTo(w - 4, h * 0.5);
+          ctx.stroke();
+
+          // 5 Hairpin U-resonators
+          const count = 5;
+          const startX = w * 0.2;
+          const spacing = (w * 0.6) / count;
+          for (let i = 0; i < count; i++) {
+            const rx = startX + i * spacing;
+            const flip = i % 2 === 0;
+            const active = Math.abs(((t * 1.8) % count) - i) < 0.7;
+            ctx.strokeStyle = active ? '#F5B700' : '#27C4B8';
+            ctx.lineWidth = active ? 2.6 : 1.8;
+            ctx.beginPath();
+            if (flip) {
+              ctx.moveTo(rx, h * 0.8);
+              ctx.lineTo(rx, h * 0.22);
+              ctx.lineTo(rx + spacing * 0.62, h * 0.22);
+              ctx.lineTo(rx + spacing * 0.62, h * 0.8);
+            } else {
+              ctx.moveTo(rx, h * 0.2);
+              ctx.lineTo(rx, h * 0.78);
+              ctx.lineTo(rx + spacing * 0.62, h * 0.78);
+              ctx.lineTo(rx + spacing * 0.62, h * 0.2);
+            }
+            ctx.stroke();
+          }
+        },
+
+        // 04: High-Current BLDC Controller — spinning stator field + rotor + 3-phase waveforms
+        bldc(ctx, w, h, t) {
+          const g = ctx.createRadialGradient(w * 0.28, h * 0.5, 4, w * 0.28, h * 0.5, w * 0.5);
+          g.addColorStop(0, '#134630');
+          g.addColorStop(1, '#071A13');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+
+          // Left: Spinning BLDC stator + FOC vector
+          const cx = w * 0.26;
+          const cy = h * 0.5;
+          const r = h * 0.36;
+          ctx.strokeStyle = '#1F7A4C';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          for (let p = 0; p < 6; p++) {
+            const ang = (p / 6) * Math.PI * 2 + t * 1.4;
+            ctx.fillStyle = p % 2 === 0 ? '#E84A27' : '#27C4B8';
+            ctx.beginPath();
+            ctx.arc(cx + Math.cos(ang) * (r * 0.68), cy + Math.sin(ang) * (r * 0.68), 3.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          // Rotating FOC flux arrow
+          ctx.strokeStyle = '#F5B700';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + Math.cos(t * 2.2) * (r * 0.85), cy + Math.sin(t * 2.2) * (r * 0.85));
+          ctx.stroke();
+
+          // Right: 3-phase sine currents (U, V, W)
+          const phases: [number, string][] = [
+            [0, '#F5B700'],
+            [(Math.PI * 2) / 3, '#27C4B8'],
+            [(Math.PI * 4) / 3, '#E84A27']
+          ];
+          for (const [offset, col] of phases) {
+            ctx.strokeStyle = col;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            for (let x = w * 0.52; x <= w - 6; x += 2) {
+              const y = h * 0.5 + Math.sin(x * 0.12 - t * 2.8 + offset) * (h * 0.28);
+              if (x === w * 0.52) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+        },
+
+        // 05: Balancing Double Pendulum — cart sliding on rail balancing inverted double link
+        pendulum(ctx, w, h, t) {
+          const g = ctx.createLinearGradient(0, 0, w, h);
+          g.addColorStop(0, '#0C291E');
+          g.addColorStop(1, '#071A13');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+
+          // Linear rail
+          ctx.fillStyle = '#1F7A4C';
+          ctx.fillRect(10, h * 0.78, w - 20, 3);
+
+          const cartX = w * 0.5 + Math.sin(t * 1.4) * (w * 0.16);
+          const cartY = h * 0.72;
+          const a1 = Math.sin(t * 2.8) * 0.28;
+          const a2 = Math.sin(t * 2.8 - 0.9) * 0.42;
+
+          const l1 = h * 0.3;
+          const l2 = h * 0.28;
+          const j1x = cartX + Math.sin(a1) * l1;
+          const j1y = cartY - Math.cos(a1) * l1;
+          const j2x = j1x + Math.sin(a2) * l2;
+          const j2y = j1y - Math.cos(a2) * l2;
+
+          // Cart
+          ctx.fillStyle = '#F5B700';
+          ctx.fillRect(cartX - 11, cartY - 4, 22, 8);
+
+          // Links
+          ctx.strokeStyle = '#F4F1EA';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(cartX, cartY - 4);
+          ctx.lineTo(j1x, j1y);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#27C4B8';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(j1x, j1y);
+          ctx.lineTo(j2x, j2y);
+          ctx.stroke();
+
+          ctx.fillStyle = '#E84A27';
+          ctx.beginPath();
+          ctx.arc(j1x, j1y, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#F5B700';
+          ctx.beginPath();
+          ctx.arc(j2x, j2y, 3.8, 0, Math.PI * 2);
+          ctx.fill();
+        },
+
+        // 06: Custom Flight Controller — artificial horizon + tilting quadrotor frame
+        quad(ctx, w, h, t) {
+          const g = ctx.createRadialGradient(w * 0.5, h * 0.5, 4, w * 0.5, h * 0.5, w * 0.58);
+          g.addColorStop(0, '#0F4C4E');
+          g.addColorStop(1, '#071A13');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+
+          const roll = Math.sin(t * 1.5) * 0.22;
+          ctx.save();
+          ctx.translate(w * 0.5, h * 0.54);
+          ctx.rotate(roll);
+
+          // Artificial horizon line
+          ctx.strokeStyle = 'rgba(39, 196, 184, 0.5)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(-w * 0.42, 0);
+          ctx.lineTo(w * 0.42, 0);
+          ctx.stroke();
+
+          // Quadrotor carbon arms
+          ctx.strokeStyle = '#F4F1EA';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(-36, 0);
+          ctx.lineTo(36, 0);
+          ctx.stroke();
+
+          // Spinning prop blur discs
+          const spin = Math.abs(Math.sin(t * 9)) * 12 + 6;
+          ctx.fillStyle = '#27C4B8';
+          ctx.fillRect(-36 - spin, -7, spin * 2, 2.5);
+          ctx.fillRect(36 - spin, -7, spin * 2, 2.5);
+
+          // FC STM32 core
+          ctx.fillStyle = '#F5B700';
+          ctx.fillRect(-8, -5, 16, 10);
+          ctx.fillStyle = '#E84A27';
+          ctx.fillRect(-3, -2, 6, 4);
+          ctx.restore();
+        },
+
+        // 07: Small CNC Mill — moving gantry milling glowing copper traces
+        cnc(ctx, w, h, t) {
+          ctx.fillStyle = '#071A13';
+          ctx.fillRect(0, 0, w, h);
+
+          // Copper-clad board base
+          ctx.fillStyle = '#183C2C';
+          ctx.fillRect(14, h * 0.56, w - 28, h * 0.32);
+
+          // Milled glowing trace progress
+          const headX = 24 + ((t * 28) % (w - 48));
+          ctx.strokeStyle = '#F5B700';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(22, h * 0.72);
+          ctx.lineTo(headX, h * 0.72);
+          ctx.stroke();
+
+          // Gantry rail
+          ctx.fillStyle = '#27C4B8';
+          ctx.fillRect(8, h * 0.22, w - 16, 3);
+
+          // Spindle carriage + bit
+          ctx.fillStyle = '#F4F1EA';
+          ctx.fillRect(headX - 6, h * 0.18, 12, h * 0.34);
+          ctx.strokeStyle = '#E84A27';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(headX, h * 0.52);
+          ctx.lineTo(headX, h * 0.72);
+          ctx.stroke();
+
+          // Cutting sparks
+          ctx.fillStyle = '#F5B700';
+          ctx.fillRect(headX - 5, h * 0.66 - (Math.floor(t * 8) % 4), 2, 2);
+          ctx.fillRect(headX + 4, h * 0.65 - (Math.floor(t * 11) % 5), 2, 2);
+        },
+
+        // 08: Autonomous Drone Missions — top-down drone scanning ArUco marker
+        'drone-sim'(ctx, w, h, t) {
+          const g = ctx.createRadialGradient(w * 0.62, h * 0.5, 4, w * 0.62, h * 0.5, w * 0.55);
+          g.addColorStop(0, '#0F4C4E');
+          g.addColorStop(1, '#071A13');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+
+          const dx = w * 0.3 + Math.sin(t * 1.1) * 5;
+          const dy = h * 0.5 + Math.cos(t * 1.4) * 4;
+
+          // Vision scan cone
+          ctx.fillStyle = 'rgba(39, 196, 184, 0.28)';
+          ctx.beginPath();
+          ctx.moveTo(dx, dy);
+          ctx.lineTo(w * 0.72, h * 0.14);
+          ctx.lineTo(w * 0.72, h * 0.86);
+          ctx.closePath();
+          ctx.fill();
+
+          // Drone X-frame + rotors
+          ctx.strokeStyle = '#F4F1EA';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(dx - 13, dy - 11);
+          ctx.lineTo(dx + 13, dy + 11);
+          ctx.moveTo(dx + 13, dy - 11);
+          ctx.lineTo(dx - 13, dy + 11);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#27C4B8';
+          ctx.lineWidth = 1.5;
+          for (const [ox, oy] of [
+            [-13, -11],
+            [13, -11],
+            [-13, 11],
+            [13, 11]
+          ]) {
+            ctx.beginPath();
+            ctx.arc(dx + ox, dy + oy, 5.5, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.fillStyle = '#F5B700';
+          ctx.beginPath();
+          ctx.arc(dx, dy, 4, 0, Math.PI * 2);
+          ctx.fill();
+
+          // ArUco marker with pulsing YOLO/ArUco lock box
+          const mx = w * 0.66;
+          const my = h * 0.26;
+          const ms = h * 0.48;
+          ctx.fillStyle = '#F4F1EA';
+          ctx.fillRect(mx, my, ms, ms);
+          ctx.strokeStyle = Math.sin(t * 4) > 0 ? '#E84A27' : '#F5B700';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(mx - 1, my - 1, ms + 2, ms + 2);
+          ctx.fillStyle = '#071A13';
+          ctx.fillRect(mx + 4, my + 4, 6, 6);
+          ctx.fillRect(mx + ms - 10, my + 4, 6, 6);
+          ctx.fillRect(mx + 9, my + 10, 6, 6);
+          ctx.fillRect(mx + 4, my + ms - 10, 6, 6);
+        },
+
+        // 09: Self-Righting Robot (RL) — falls flat, swings limbs, stands right back up
+        'rl-stand'(ctx, w, h, t) {
+          const g = ctx.createRadialGradient(w * 0.6, h * 0.55, 4, w * 0.6, h * 0.55, w * 0.55);
+          g.addColorStop(0, '#4A1A10');
+          g.addColorStop(1, '#071A13');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+
+          // Floor
+          ctx.fillStyle = '#1F7A4C';
+          ctx.fillRect(8, h * 0.82, w - 16, 3);
+
+          // Cycle 0..1: 0..0.35 flat -> 0.35..0.75 standing up -> 0.75..1.0 upright
+          const phase = (t * 0.28) % 1;
+          const stand =
+            phase < 0.25 ? 0 : phase < 0.65 ? (phase - 0.25) / 0.4 : phase < 0.88 ? 1 : 1 - (phase - 0.88) / 0.12;
+          const ease = stand * stand * (3 - 2 * stand);
+
+          // Fallen ghost on left
+          ctx.fillStyle = 'rgba(39, 196, 184, 0.35)';
+          ctx.fillRect(w * 0.14, h * 0.72, 24, 6);
+
+          // Motion arc
+          ctx.save();
+          ctx.setLineDash([3, 3]);
+          ctx.strokeStyle = '#F5B700';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(w * 0.28, h * 0.64);
+          ctx.quadraticCurveTo(w * 0.48, h * 0.16, w * 0.66, h * 0.32);
+          ctx.stroke();
+          ctx.restore();
+
+          // Live robot rotating from flat (-PI/2) to upright (0)
+          const pivotX = w * (0.45 + ease * 0.22);
+          const pivotY = h * 0.82;
+          ctx.save();
+          ctx.translate(pivotX, pivotY);
+          ctx.rotate((-Math.PI / 2) * (1 - ease));
+
+          // Legs
+          ctx.strokeStyle = '#F4F1EA';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(-6, 0);
+          ctx.lineTo(-4, -18);
+          ctx.moveTo(6, 0);
+          ctx.lineTo(4, -18);
+          ctx.stroke();
+
+          // Torso + eye LED
+          ctx.fillStyle = '#E84A27';
+          ctx.fillRect(-8, -30, 16, 13);
+          ctx.fillStyle = '#F5B700';
+          ctx.fillRect(-2, -26, 4, 4);
+          ctx.restore();
+        },
+
+        // 10: Laser Surround Sound — red laser bouncing off ceiling mirror into speaker cone
+        laser(ctx, w, h, t) {
+          const g = ctx.createRadialGradient(w * 0.5, h * 0.2, 4, w * 0.5, h * 0.5, w * 0.58);
+          g.addColorStop(0, '#36192B');
+          g.addColorStop(1, '#071A13');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+
+          // Ceiling mirror
+          ctx.fillStyle = '#27C4B8';
+          ctx.fillRect(w * 0.4, h * 0.1, w * 0.2, 3);
+
+          // Laser beam bounce
+          ctx.strokeStyle = '#E84A27';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(w * 0.16, h * 0.78);
+          ctx.lineTo(w * 0.5, h * 0.14);
+          ctx.lineTo(w * 0.82, h * 0.72);
+          ctx.stroke();
+
+          // Optical pulse dot traveling along beam
+          const p = (t * 0.65) % 1;
+          const bx = p < 0.5 ? w * (0.16 + 0.68 * p) : w * (0.5 + 0.64 * (p - 0.5));
+          const by = p < 0.5 ? h * (0.78 - 1.28 * p) : h * (0.14 + 1.16 * (p - 0.5));
+          ctx.fillStyle = '#F5B700';
+          ctx.beginPath();
+          ctx.arc(bx, by, 3, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Speaker tower pulsing on right
+          const pulse = 1 + Math.sin(t * 7) * 0.18;
+          ctx.fillStyle = '#0C291E';
+          ctx.fillRect(w * 0.78, h * 0.54, 16, h * 0.34);
+          ctx.strokeStyle = '#F5B700';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(w * 0.86, h * 0.72, 5 * pulse, 0, Math.PI * 2);
+          ctx.stroke();
+        },
+
+        // 11: UHF RFID Lighter Gate — doorway UHF waves + tagged lighter crossing threshold
+        rfid(ctx, w, h, t) {
+          const g = ctx.createRadialGradient(w * 0.25, h * 0.5, 4, w * 0.25, h * 0.5, w * 0.58);
+          g.addColorStop(0, '#2B2042');
+          g.addColorStop(1, '#071A13');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+
+          // Doorway antenna post on left
+          ctx.fillStyle = '#27C4B8';
+          ctx.fillRect(w * 0.14, h * 0.16, 6, h * 0.68);
+
+          // Expanding UHF RF waves
+          for (let k = 0; k < 3; k++) {
+            const rad = ((t * 18 + k * 16) % 48) + 8;
+            ctx.strokeStyle = rad > 32 ? '#E84A27' : '#27C4B8';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(w * 0.18, h * 0.5, rad, -0.7, 0.7);
+            ctx.stroke();
+          }
+
+          // Lighter moving through doorway
+          const lx = w * (0.78 - ((t * 0.22) % 0.62));
+          const triggered = lx < w * 0.44;
+          ctx.fillStyle = triggered ? '#E84A27' : '#F5B700';
+          ctx.fillRect(lx, h * 0.42, 9, 18);
+          ctx.fillStyle = '#F4F1EA';
+          ctx.fillRect(lx + 1, h * 0.37, 7, 5);
+
+          // Alarm indicator LED on doorway
+          if (triggered) {
+            ctx.fillStyle = '#E84A27';
+            ctx.beginPath();
+            ctx.arc(w * 0.17, h * 0.14, 5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      };
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canvases = Array.from(document.querySelectorAll<HTMLCanvasElement>('[data-lab-art]'));
+      const visibleSet = new Set<HTMLCanvasElement>();
+
+      // Initial render for every card
+      canvases.forEach((canvas, idx) => {
+        const key = canvas.dataset.labArt || 'sine';
+        const fn = labScenes[key];
+        if (fn) renderFloydSteinberg(canvas, fn, idx * 0.7);
+      });
+
+      if (!reducedMotion && canvases.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const el = entry.target as HTMLCanvasElement;
+              if (entry.isIntersecting) visibleSet.add(el);
+              else visibleSet.delete(el);
+            });
+          },
+          { rootMargin: '80px' }
+        );
+        canvases.forEach((c) => observer.observe(c));
+
+        let tick = 0;
+        window.setInterval(() => {
+          tick += 0.18;
+          visibleSet.forEach((canvas) => {
+            const card = canvas.closest('.spec-card');
+            if (card && card.classList.contains('is-hidden')) return;
+            const key = canvas.dataset.labArt || 'sine';
+            const fn = labScenes[key];
+            if (fn) renderFloydSteinberg(canvas, fn, tick);
+          });
+        }, 120);
+      }
     </script>
   </body>
 </html>
