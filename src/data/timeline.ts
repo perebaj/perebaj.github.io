@@ -127,7 +127,7 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
     location: 'São Carlos, SP',
     tags: [],
     paragraphs: [
-      'Entered Computer Engineering at UFSCar (Universidade Federal de São Carlos) — a leading Brazilian public research university home to one of the highest-ranked engineering programs in Brazil.',
+      'Entered Computer Engineering at UFSCar (Federal University of São Carlos) — a leading Brazilian public research university home to one of the highest-ranked engineering programs in Brazil.',
       'I dove headfirst into research, hackathons, and student communities: volunteered at UFSCar’s AI and Distributed Systems labs, competed in hackathons, helped co-found PATOS, and ran open talks on distributed systems, AI, and Big Data.'
     ],
     researchTracks: [
@@ -161,9 +161,9 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
   },
   {
     id: 'republica',
-    navLabel: 'A República',
+    navLabel: 'Student House',
     period: '2019 – 2023',
-    title: 'A República',
+    title: 'The Student House (República)',
     location: 'São Carlos, SP',
     paragraphs: [
       'I helped found a student house (república) in São Carlos with friends from Computer Engineering. We turned the living room into our own engineering lab — wooden trestle desks, monitors side by side, power strips everywhere, and a chalkboard on the wall.',
@@ -248,18 +248,18 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
     location: 'São Carlos, SP',
     tags: ['Databases', 'Distributed Systems', 'Master’s'],
     paragraphs: [
-      'Entered the Master’s program in Computer Engineering at USP (Universidade de São Paulo, São Carlos) — Latin America’s flagship public university and one of the top institutions in the world for scientific research and development — to go deeper into databases and distributed systems.'
+      'Entered the Master’s program in Computer Engineering at USP (University of São Paulo, São Carlos) — Latin America’s flagship public university and one of the top institutions in the world for scientific research and development — to go deeper into databases and distributed systems.'
     ]
   },
   {
     id: 'topus-boitata',
     navLabel: 'Boitatá',
     period: 'Sep 2024 – Jun 2025',
-    title: 'TOPUS · Projeto Boitatá — Hybrid Rocket',
+    title: 'TOPUS · Project Boitatá — Hybrid Rocket',
     location: 'São Carlos, SP',
     tags: ['Hybrid Rocket', 'Aerospace Electronics', 'Robotics & Aerospace', 'Nozzle & Propulsion'],
     paragraphs: [
-      'TOPUS is a student engineering group focused on robotics and aerospace. I joined Projeto Boitatá, the sub-team responsible for building a hybrid rocket.',
+      'TOPUS is a student engineering group focused on robotics and aerospace. I joined Project Boitatá, the sub-team responsible for building a hybrid rocket.',
       'Working on Boitatá brought me straight back to physical hardware — designing onboard electronic systems to control solenoid valves and pressure sensors, alongside hybrid propulsion, vortical oxidizer flow, and the machined graphite de Laval nozzle.'
     ],
     showNozzleCad: true,
