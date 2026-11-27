@@ -255,7 +255,15 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
     location: 'São Carlos, SP',
     tags: ['Databases', 'Distributed Systems', 'Master’s'],
     paragraphs: [
-      'Entered the Master’s program in Computer Engineering at USP (University of São Paulo, São Carlos) — Latin America’s flagship public university and one of the top institutions in the world for scientific research and development — to go deeper into databases and distributed systems.'
+      'Entered the Master’s program in Computer Engineering at USP (University of São Paulo, São Carlos) — Latin America’s flagship public university and one of the top institutions in the world for scientific research and development — to go deeper into databases and distributed systems.',
+      'Beyond coursework and research, I jumped into USP’s extension programs — joining NEU (USP’s Entrepreneurship Center), where I got a project approved and ran it with real customers, and TOPUS, the university’s robotics and aerospace engineering group (detailed below).'
+    ],
+    links: [
+      {
+        label: 'NEU · uspempreende.org',
+        href: 'https://uspempreende.org/',
+        external: true
+      }
     ]
   },
   {
