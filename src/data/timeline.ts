@@ -25,7 +25,7 @@ export interface TimelineVideo {
 export interface ResearchTrack {
   title?: string;
   description?: string;
-  art?: 'network' | 'retina' | 'legal' | 'bert' | 'crawler' | 'analytics' | 'github';
+  art?: 'network' | 'retina' | 'legal' | 'bert' | 'crawler' | 'analytics' | 'github' | 'telemetry-auditor';
 }
 
 export interface TimelineLink {
@@ -369,6 +369,12 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
     researchTracks: [
       {
         art: 'github'
+      },
+      {
+        title: 'Real-Time Telemetry Auditor',
+        description:
+          'Auditing live OpenTelemetry streams in real time — catching PII leaks, orphaned spans, and high-cardinality explosions in bounded memory.',
+        art: 'telemetry-auditor'
       }
     ],
     photos: [

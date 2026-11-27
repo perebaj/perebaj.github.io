@@ -142,9 +142,40 @@ for (let c = 0; c < GH_COLS; c++) {
                         <div class="subgrid">
                           {chapter.researchTracks.map((track) => (
                             <div
-                              class={`subcard ${track.art === 'github' ? 'subcard--wide' : ''}`}
+                              class={`subcard ${track.art === 'github' || track.art === 'telemetry-auditor' ? 'subcard--wide' : ''}`}
                             >
-                              {track.art === 'github' ? (
+                              {track.art === 'telemetry-auditor' ? (
+                                <div
+                                  class="auditor-stage"
+                                  role="img"
+                                  aria-label="Big Brother eye scanning live OpenTelemetry traces, metrics, and logs for PII leaks, high cardinality, and orphan spans"
+                                >
+                                  <canvas
+                                    class="auditor-canvas"
+                                    data-auditor-art
+                                    width="680"
+                                    height="240"
+                                    aria-hidden="true"
+                                  />
+                                  <svg class="auditor-labels" viewBox="0 0 680 240" aria-hidden="true">
+                                    <g font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700">
+                                      <text x="55" y="52" text-anchor="middle" fill="#27C4B8">TRACE</text>
+                                      <text x="171" y="67" text-anchor="middle" fill="#EDF2EC">SPAN</text>
+                                      <text x="75" y="88" text-anchor="middle" fill="#EDF2EC">LOG</text>
+                                      <text x="230" y="99" text-anchor="middle" fill="#EDF2EC">PII LEAK !</text>
+                                      <text x="52" y="123" text-anchor="middle" fill="#27C4B8">METRIC</text>
+                                      <text x="140" y="123" text-anchor="middle" fill="#EDF2EC">OTLP</text>
+                                      <text x="296" y="123" text-anchor="middle" fill="#27C4B8">OK · 1µs</text>
+                                      <text x="123" y="159" text-anchor="middle" fill="#071A13">CARDINALITY ↑</text>
+                                      <text x="242" y="149" text-anchor="middle" fill="#EDF2EC">SPAN</text>
+                                      <text x="61" y="194" text-anchor="middle" fill="#EDF2EC">LOG</text>
+                                      <text x="206" y="178" text-anchor="middle" fill="#E84A27">ORPHAN SPAN</text>
+                                      <text x="16" y="20" fill="#27C4B8" font-size="9.5">STREAM AUDIT // LIVE OTLP</text>
+                                      <text x="664" y="226" text-anchor="end" fill="#F5B700" font-size="9">WATCHING EVERY SPAN, METRIC &amp; LOG</text>
+                                    </g>
+                                  </svg>
+                                </div>
+                              ) : track.art === 'github' ? (
                                 <div class="gh-graph" aria-label="GitHub contribution graph with every day green and one 700-commit peak day">
                                   <svg viewBox="0 0 680 132" role="img" aria-hidden="true">
                                     <rect x="0" y="0" width="680" height="132" fill="#f6f8fa" />
@@ -1264,6 +1295,201 @@ for (let c = 0; c < GH_COLS; c++) {
           window.setInterval(() => {
             step = (step + 1) % RESEARCH_STEPS.length;
             renderDithered(canvas, fn, RESEARCH_STEPS[step], step);
+          }, 950);
+        }
+      });
+
+      // Real-Time Telemetry Auditor ("Big Brother" eye) with gentler Bayer breathing (1px-3px)
+      function drawTelemetryAuditor(ctx: CanvasRenderingContext2D, w: number, h: number, t: number) {
+        const sx = w / 680;
+        const sy = h / 240;
+        ctx.save();
+        ctx.scale(sx, sy);
+
+        const bg = ctx.createRadialGradient(490, 120, 10, 490, 120, 420);
+        bg.addColorStop(0, '#144931');
+        bg.addColorStop(0.55, '#0C291E');
+        bg.addColorStop(1, '#071A13');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 680, 240);
+
+        // Scanning beam cone from eye onto incoming OTLP streams
+        const cone = ctx.createLinearGradient(482, 120, 18, 120);
+        cone.addColorStop(0, 'rgba(39, 196, 184, 0.48)');
+        cone.addColorStop(0.55, 'rgba(31, 122, 76, 0.2)');
+        cone.addColorStop(1, 'rgba(7, 26, 19, 0)');
+        ctx.fillStyle = cone;
+        ctx.beginPath();
+        ctx.moveTo(482, 120);
+        ctx.lineTo(18, 18);
+        ctx.lineTo(18, 222);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = 'rgba(39, 196, 184, 0.5)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(482, 120);
+        ctx.lineTo(18, 28);
+        ctx.moveTo(482, 120);
+        ctx.lineTo(18, 212);
+        ctx.stroke();
+        ctx.restore();
+
+        // Incoming stream rails
+        ctx.strokeStyle = 'rgba(31, 122, 76, 0.72)';
+        ctx.lineWidth = 1.5;
+        const rails = [
+          [16, 48, 365, 90],
+          [16, 84, 352, 105],
+          [16, 120, 346, 120],
+          [16, 156, 352, 135],
+          [16, 192, 365, 150]
+        ];
+        for (const [x1, y1, x2, y2] of rails) {
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        }
+
+        // Telemetry packet boxes
+        const boxes: [number, number, number, number, string, string | null][] = [
+          [28, 40, 54, 18, '#0C291E', '#27C4B8'],
+          [148, 56, 46, 16, '#1F7A4C', null],
+          [46, 76, 58, 18, '#0C291E', '#1F7A4C'],
+          [192, 86, 76, 20, '#E84A27', '#F5B700'],
+          [22, 111, 60, 18, '#0C291E', '#27C4B8'],
+          [114, 111, 52, 18, '#1F7A4C', null],
+          [266, 111, 60, 18, '#0C291E', '#27C4B8'],
+          [78, 146, 90, 20, '#F5B700', '#071A13'],
+          [216, 138, 52, 16, '#1F7A4C', null],
+          [34, 182, 54, 18, '#0C291E', '#1F7A4C'],
+          [164, 166, 84, 18, '#0C291E', '#E84A27']
+        ];
+        for (const [bx, by, bw, bh, fill, stroke] of boxes) {
+          ctx.fillStyle = fill;
+          ctx.fillRect(bx, by, bw, bh);
+          if (stroke) {
+            ctx.strokeStyle = stroke;
+            ctx.lineWidth = 2;
+            ctx.strokeRect(bx, by, bw, bh);
+          }
+        }
+
+        // Architectural corner brackets around the eye
+        ctx.strokeStyle = '#F5B700';
+        ctx.lineWidth = 2.5;
+        const brackets = [
+          [352, 46, 352, 34, 368, 34],
+          [632, 46, 632, 34, 616, 34],
+          [352, 194, 352, 206, 368, 206],
+          [632, 194, 632, 206, 616, 206]
+        ];
+        for (const [x1, y1, x2, y2, x3, y3] of brackets) {
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.lineTo(x3, y3);
+          ctx.stroke();
+        }
+
+        // Giant Big Brother almond eye
+        const traceEyePath = () => {
+          ctx.beginPath();
+          ctx.moveTo(358, 120);
+          ctx.quadraticCurveTo(492, 26, 626, 120);
+          ctx.quadraticCurveTo(492, 214, 358, 120);
+          ctx.closePath();
+        };
+
+        traceEyePath();
+        ctx.fillStyle = '#EDF2EC';
+        ctx.fill();
+        ctx.strokeStyle = '#27C4B8';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.save();
+        traceEyePath();
+        ctx.clip();
+
+        ctx.fillStyle = 'rgba(7, 26, 19, 0.16)';
+        ctx.fillRect(358, 42, 268, 24);
+
+        const irisX = 484 + Math.sin(t * 0.9) * 4;
+        const iris = ctx.createRadialGradient(irisX - 6, 114, 4, irisX, 120, 60);
+        iris.addColorStop(0, '#27C4B8');
+        iris.addColorStop(0.62, '#1F7A4C');
+        iris.addColorStop(1, '#071A13');
+        ctx.fillStyle = iris;
+        ctx.beginPath();
+        ctx.arc(irisX, 120, 60, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#071A13';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = 'rgba(237, 242, 236, 0.45)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(irisX, 120, 46, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = 'rgba(245, 183, 0, 0.78)';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(irisX, 120, 34, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        const pupilX = irisX - 6;
+        ctx.fillStyle = '#071A13';
+        ctx.beginPath();
+        ctx.arc(pupilX, 120, 22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = Math.floor(t) % 2 === 0 ? '#F5B700' : '#E84A27';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.strokeStyle = '#E84A27';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(pupilX - 14, 120);
+        ctx.lineTo(pupilX + 14, 120);
+        ctx.moveTo(pupilX, 106);
+        ctx.lineTo(pupilX, 134);
+        ctx.stroke();
+
+        ctx.fillStyle = '#F5B700';
+        ctx.beginPath();
+        ctx.arc(pupilX, 120, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#EDF2EC';
+        ctx.fillRect(pupilX - 12, 103, 8, 8);
+        ctx.restore();
+
+        traceEyePath();
+        ctx.strokeStyle = '#071A13';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      const AUDITOR_STEPS = [1, 2, 2, 3, 2, 2];
+      document.querySelectorAll<HTMLCanvasElement>('[data-auditor-art]').forEach((canvas) => {
+        let step = 1;
+        renderDithered(canvas, drawTelemetryAuditor, AUDITOR_STEPS[step], 0);
+        if (!reducedMotion) {
+          window.setInterval(() => {
+            step = (step + 1) % AUDITOR_STEPS.length;
+            renderDithered(canvas, drawTelemetryAuditor, AUDITOR_STEPS[step], step);
           }, 950);
         }
       });
