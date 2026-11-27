@@ -1259,7 +1259,7 @@ for (let c = 0; c < GH_COLS; c++) {
         }
       };
 
-      const RESEARCH_STEPS = [2, 3, 4, 5, 4, 3];
+      const RESEARCH_STEPS = [1, 2, 2, 3, 2, 2];
       document.querySelectorAll<HTMLCanvasElement>('[data-research-art]').forEach((canvas, idx) => {
         const key = canvas.dataset.researchArt || 'network';
         const fn = researchArts[key];
@@ -1469,8 +1469,8 @@ for (let c = 0; c < GH_COLS; c++) {
         }
       });
 
-      // Automatic breathing color-bitmap on every timeline photo
-      const BREATHE_STEPS = [2, 2, 3, 4, 6, 8, 6, 4, 3];
+      // Automatic breathing color-bitmap on every timeline photo (1px–4px to keep faces sharp)
+      const BREATHE_STEPS = [1, 1, 2, 2, 3, 4, 3, 2];
 
       function drawFitted(
         ctx: CanvasRenderingContext2D,
