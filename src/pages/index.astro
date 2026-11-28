@@ -133,7 +133,18 @@ for (let c = 0; c < GH_COLS; c++) {
                     )}
                   </div>
 
-                  <h3 class="chapter__title">{chapter.title}</h3>
+                  <h3 class="chapter__title">
+                    {chapter.id === 'republica' && (
+                      <canvas
+                        class="plato-bust"
+                        data-plato-bust
+                        width="48"
+                        height="48"
+                        aria-hidden="true"
+                      />
+                    )}
+                    {chapter.title}
+                  </h3>
 
                   <div class={`chapter__layout ${hasPhotos ? '' : 'chapter__layout--single'}`}>
                     <div class="chapter__copy">
@@ -1477,6 +1488,117 @@ for (let c = 0; c < GH_COLS; c++) {
             renderDithered(canvas, drawTelemetryAuditor, AUDITOR_STEPS[step], step);
           }, 950);
         }
+      });
+
+      // Bitmap Plato marble bust icon for "A República" (Floyd-Steinberg / Bayer dithered)
+      function drawPlatoBust(ctx: CanvasRenderingContext2D, w: number, h: number) {
+        const s = w / 32;
+        ctx.save();
+        ctx.scale(s, s);
+
+        // Background matches card paper
+        ctx.fillStyle = '#EDF2EC';
+        ctx.fillRect(0, 0, 32, 32);
+
+        // Soft marble radial shading behind bust
+        const glow = ctx.createRadialGradient(14, 13, 2, 16, 16, 15);
+        glow.addColorStop(0, '#EDF2EC');
+        glow.addColorStop(1, '#DFEAE0');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, 32, 32);
+
+        // Pedestal base
+        ctx.fillStyle = '#071A13';
+        ctx.fillRect(7, 27, 18, 3.5);
+        ctx.fillStyle = '#1F7A4C';
+        ctx.beginPath();
+        ctx.moveTo(11, 27);
+        ctx.lineTo(13, 23.5);
+        ctx.lineTo(19, 23.5);
+        ctx.lineTo(21, 27);
+        ctx.closePath();
+        ctx.fill();
+
+        // Draped marble shoulders
+        const torsoGrad = ctx.createLinearGradient(5, 18, 27, 24);
+        torsoGrad.addColorStop(0, '#EDF2EC');
+        torsoGrad.addColorStop(0.65, '#8BA89A');
+        torsoGrad.addColorStop(1, '#0C291E');
+        ctx.fillStyle = torsoGrad;
+        ctx.beginPath();
+        ctx.moveTo(5, 24);
+        ctx.quadraticCurveTo(8, 17, 16, 17);
+        ctx.quadraticCurveTo(24, 17, 27, 24);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#071A13';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        // Toga fold
+        ctx.strokeStyle = '#1F7A4C';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(9, 19);
+        ctx.lineTo(16, 24);
+        ctx.lineTo(23, 19);
+        ctx.stroke();
+
+        // Sculpted marble head with directional shading (classical bust)
+        const headGrad = ctx.createRadialGradient(13.5, 10.5, 1, 16, 12, 8);
+        headGrad.addColorStop(0, '#EDF2EC');
+        headGrad.addColorStop(0.65, '#9AB5A8');
+        headGrad.addColorStop(1, '#0C291E');
+        ctx.fillStyle = headGrad;
+        ctx.beginPath();
+        ctx.arc(16, 11.5, 6.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#071A13';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        // Curly Greek hair crown
+        ctx.fillStyle = '#071A13';
+        ctx.beginPath();
+        ctx.arc(16, 8.8, 6.4, Math.PI * 0.98, Math.PI * 2.02);
+        ctx.fill();
+
+        // Sculpted brow & nose bridge
+        ctx.strokeStyle = '#071A13';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(12.2, 10.5);
+        ctx.lineTo(19.8, 10.5);
+        ctx.moveTo(16, 10.5);
+        ctx.lineTo(16, 13.6);
+        ctx.stroke();
+
+        // Philosopher beard
+        const beardGrad = ctx.createLinearGradient(11, 13, 21, 20);
+        beardGrad.addColorStop(0, '#27C4B8');
+        beardGrad.addColorStop(0.45, '#1F7A4C');
+        beardGrad.addColorStop(1, '#071A13');
+        ctx.fillStyle = beardGrad;
+        ctx.beginPath();
+        ctx.moveTo(10.6, 13);
+        ctx.quadraticCurveTo(11.4, 20.4, 16, 20.8);
+        ctx.quadraticCurveTo(20.6, 20.4, 21.4, 13);
+        ctx.quadraticCurveTo(16, 15.2, 10.6, 13);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#071A13';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // Gold accent dot on pedestal
+        ctx.fillStyle = '#F5B700';
+        ctx.fillRect(15, 28, 2, 2);
+
+        ctx.restore();
+      }
+
+      document.querySelectorAll<HTMLCanvasElement>('[data-plato-bust]').forEach((canvas) => {
+        renderDithered(canvas, drawPlatoBust, 2, 0);
       });
 
       // Automatic breathing color-bitmap on every timeline photo (1px–4px to keep faces sharp)

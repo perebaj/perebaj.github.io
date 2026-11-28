@@ -467,6 +467,16 @@ body {
   margin: 0 0 16px;
 }
 
+.plato-bust {
+  display: inline-block;
+  width: 1.3em;
+  height: 1.3em;
+  vertical-align: -0.22em;
+  margin-right: 10px;
+  border: 2px solid var(--mata);
+  image-rendering: pixelated;
+}
+
 .chapter__layout {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
