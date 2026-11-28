@@ -379,7 +379,7 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
     title: 'OllyGarden — Founder Engineer',
     location: 'Berlin, Germany (remote)',
     paragraphs: [
-      'Currently building distributed systems and observability infrastructure from the ground up in Go. High-throughput ingestion, telemetry pipelines, and zero-excuse shipping — build, build, build and build more.'
+      'Currently building distributed systems and observability infrastructure from the ground up in Go — recently backed by a $4M funding round. High-throughput ingestion, telemetry pipelines, and zero-excuse shipping — build, build, build and build more.'
     ],
     researchTracks: [
       {
@@ -409,6 +409,11 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
       }
     ],
     links: [
+      {
+        label: 'OllyGarden raises $4M (Dealroom)',
+        href: 'https://dealroom.co/news/161104-ollygarden-raises-4m-to-cut-telemetry-waste-with-datadog-and-grafana-bac/',
+        external: true
+      },
       {
         label: 'docs.ollygarden.com',
         href: 'https://docs.ollygarden.com/',
