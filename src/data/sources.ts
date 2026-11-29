@@ -60,6 +60,11 @@ export const STUDY_SOURCES: SourceCard[] = [
         tag: 'EN'
       },
       {
+        label: 'Linear Algebra — Uai Física',
+        href: 'https://canal.uaifisica.com.br/algebra-linear',
+        tag: 'PT-BR'
+      },
+      {
         label: 'Linear Algebra Survival Guide — Corre de PhD',
         href: 'https://www.youtube.com/watch?v=vRp7cnFKoac',
         tag: 'PT-BR'
@@ -91,6 +96,16 @@ export const STUDY_SOURCES: SourceCard[] = [
       'Foundational textbooks for building intuition from first principles — basic mathematics, conceptual physics, partial differential equations, and classical mechanics.',
     tags: ['Classical Mechanics', 'PDEs', 'Optics', 'Electromagnetism'],
     links: [
+      {
+        label: 'Electromagnetism 1 (Physics 3) — Uai Física',
+        href: 'https://canal.uaifisica.com.br/eletromagnetismo-1',
+        tag: 'PT-BR'
+      },
+      {
+        label: 'Uai Física — Full Physics & Math Course Catalog',
+        href: 'https://canal.uaifisica.com.br/cursos',
+        tag: 'PT-BR'
+      },
       {
         label: 'GREF Physics Collection — Mechanics, Optics & Electromagnetism (EDUSP)',
         href: 'https://www.edusp.com.br/loja/colecoes/30/gref',
