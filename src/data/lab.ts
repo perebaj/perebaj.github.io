@@ -13,7 +13,13 @@ export type LabIcon =
   | 'drone-sim'
   | 'rl-stand'
   | 'laser'
-  | 'rfid';
+  | 'rfid'
+  | 'lwr'
+  | 'rf-sweep'
+  | 'radiation'
+  | 'star-tracker'
+  | 'sonar'
+  | 'multispectral';
 
 export interface LabProject {
   code: string;
@@ -119,6 +125,51 @@ export const LAB_PROJECTS: LabProject[] = [
   },
   {
     code: 'PRJ-06',
+    title: 'Laser Warning Receiver',
+    domain: 'analog-rf',
+    domainLabel: 'Optics · TIA',
+    difficulty: 3,
+    status: 'QUEUED',
+    summary:
+      'Multi-quadrant optical receiver that detects incoming visible and near-IR laser beams, estimates angle of arrival (AoA), and measures pulse repetition frequency (PRF) in microseconds.',
+    newSkill: 'High-speed photodiode transimpedance amplifiers (TIA), optical bandpass filtering & AoA estimation',
+    hardware: '4-quadrant Si / InGaAs photodiode array, fast op-amp TIA stage, optical IR/visible filters, comparator + STM32 timer capture',
+    software: ['LTspice', 'KiCad', 'STM32', 'Analog TIA'],
+    note: 'Test safely on the bench with Class-1 red pointers and modulated IR remote emitters before tuning microsecond pulse capture.',
+    icon: 'lwr'
+  },
+  {
+    code: 'PRJ-07',
+    title: 'Counter-Surveillance Sweep Kit',
+    domain: 'side-builds',
+    domainLabel: 'Side Build · RF',
+    difficulty: 3,
+    status: 'QUEUED',
+    summary:
+      'Pocket multi-modal RF and optical inspection tool combining a wideband log RF power detector, Wi-Fi/BLE beacon scanner, and pulsed red-LED optical lens finder.',
+    newSkill: 'Wideband RF log-detector layout, RSSI direction-finding, BLE/Wi-Fi promiscuous scanning & retro-reflective optics',
+    hardware: 'AD8317 / AD8318 log RF detector (1 MHz–8 GHz), wideband PCB antenna, ESP32-S3, pulsed red LED ring + OLED display',
+    software: ['ESP32', 'RF Power', 'BLE / Wi-Fi', 'KiCad'],
+    note: 'Shield the log-detector front end carefully and keep the RF trace short to avoid picking up the ESP32’s own Wi-Fi radio.',
+    icon: 'rf-sweep'
+  },
+  {
+    code: 'PRJ-08',
+    title: 'Environmental & Radiation Sensor Node',
+    domain: 'side-builds',
+    domainLabel: 'Side Build · Sensing',
+    difficulty: 3,
+    status: 'QUEUED',
+    summary:
+      'Autonomous CBRN-inspired field-monitoring node combining ionizing radiation detection with a multi-gas and particulate sensor array — streaming telemetry over LoRa and OpenTelemetry.',
+    newSkill: 'High-voltage Geiger-Müller bias (400 V) or PIN-diode spectroscopy, MOX gas calibration & low-power telemetry',
+    hardware: 'Geiger-Müller tube (or PIN photodiode detector), BME688 / SGP41 VOC + CO/NO₂ + PM2.5 sensors, ESP32 + LoRa radio',
+    software: ['ESP32', 'LoRa', 'OpenTelemetry', 'KiCad'],
+    note: 'Isolate the 400 V Geiger bias rail cleanly on the PCB and log background counts per minute (CPM) continuously.',
+    icon: 'radiation'
+  },
+  {
+    code: 'PRJ-09',
     title: 'Geometric RF Filter',
     domain: 'analog-rf',
     domainLabel: 'RF / EM',
@@ -133,7 +184,7 @@ export const LAB_PROJECTS: LabProject[] = [
     icon: 'hairpin'
   },
   {
-    code: 'PRJ-07',
+    code: 'PRJ-10',
     title: 'High-Current BLDC Controller',
     domain: 'power-control',
     domainLabel: 'Power & FOC',
@@ -148,7 +199,7 @@ export const LAB_PROJECTS: LabProject[] = [
     icon: 'bldc'
   },
   {
-    code: 'PRJ-08',
+    code: 'PRJ-11',
     title: 'Custom Flight Controller',
     domain: 'robotics',
     domainLabel: 'Embedded Flight',
@@ -163,7 +214,52 @@ export const LAB_PROJECTS: LabProject[] = [
     icon: 'quad'
   },
   {
-    code: 'PRJ-09',
+    code: 'PRJ-12',
+    title: 'Star-Tracker Celestial Navigation',
+    domain: 'robotics',
+    domainLabel: 'Aerospace · Vision',
+    difficulty: 4,
+    status: 'QUEUED',
+    summary:
+      'Lost-in-space attitude determination from the night sky — capturing star fields, matching geometric star triangles against the Hipparcos catalog, and solving 3D orientation with zero GPS.',
+    newSkill: 'Star centroiding, geometric hashing, Wahba’s problem (SVD / quaternion attitude estimation) & low-light optics',
+    hardware: 'Global-shutter monochrome camera (or Raspberry Pi HQ cam), fast 25–50 mm C-mount lens, lens baffle, Raspberry Pi / Jetson',
+    software: ['Python', 'OpenCV', 'Hipparcos', 'NumPy / SVD'],
+    note: 'Verify the lost-in-space solver first on synthetic star fields with injected sensor noise before taking it under the real night sky.',
+    icon: 'star-tracker'
+  },
+  {
+    code: 'PRJ-13',
+    title: 'Underwater Acoustic Modem',
+    domain: 'analog-rf',
+    domainLabel: 'Acoustics · DSP',
+    difficulty: 4,
+    status: 'QUEUED',
+    summary:
+      'Wireless data link through water where RF dies instantly — modulating digital packets onto 20–40 kHz acoustic carriers using piezoelectric transducers and multipath-resistant DSP.',
+    newSkill: 'Underwater acoustics, FSK / chirp-spread-spectrum modulation, analog RX preamps, matched filtering & FEC',
+    hardware: '2× waterproof ultrasonic piezo transducers, push-pull TX driver, low-noise op-amp RX preamp, STM32 / Teensy ADC-DAC',
+    software: ['DSP', 'FSK / Chirp', 'STM32', 'GNU Radio'],
+    note: 'Start with chirp-spread-spectrum or slow FSK in a water tank — echoes off tank walls are brutal without multipath handling.',
+    icon: 'sonar'
+  },
+  {
+    code: 'PRJ-14',
+    title: 'Multispectral Camouflage Detector',
+    domain: 'robotics',
+    domainLabel: 'Optics · Vision',
+    difficulty: 4,
+    status: 'QUEUED',
+    summary:
+      'Dual-band RGB + Near-Infrared (850 nm) camera rig that computes vegetation/reflectance ratios (NDVI-style) to separate living foliage from painted fabrics and synthetic materials.',
+    newSkill: 'Multispectral optical alignment, IR-cut removal, narrowband 850 nm filtering, radiometric calibration & image registration',
+    hardware: '2× synchronized cameras (standard RGB + NoIR with 850 nm bandpass filter), rigid dual-camera mount, Jetson / Pi',
+    software: ['OpenCV', 'NDVI / NIR', 'Python', 'Calibration'],
+    note: 'Chlorophyll reflects strongly at 850 nm while most synthetic paints absorb it — making false-color NIR overlays pop immediately.',
+    icon: 'multispectral'
+  },
+  {
+    code: 'PRJ-15',
     title: 'Balancing Double Pendulum',
     domain: 'power-control',
     domainLabel: 'Control Theory',
@@ -172,13 +268,13 @@ export const LAB_PROJECTS: LabProject[] = [
     summary:
       'Classic nonlinear control milestone — single pendulum, swing-up, then full double pendulum stabilized at 500 Hz–1 kHz on a BLDC linear rail.',
     newSkill: 'System identification, LQR / MPC state-feedback control & high-rate telemetry',
-    hardware: 'Reuses #7 BLDC driver, MGN12 rail + GT2 belt, AS5048A SPI encoders, Nucleo-G431 / Teensy 4.x',
+    hardware: 'Reuses #10 BLDC driver, MGN12 rail + GT2 belt, AS5048A SPI encoders, Nucleo-G431 / Teensy 4.x',
     software: ['SymPy', 'SciPy / LQR', 'CasADi', 'MuJoCo', 'Go Logger'],
     note: 'Use a BLDC-driven belt rather than a stepper so fast reversals never skip steps and torque stays directly controllable.',
     icon: 'pendulum'
   },
   {
-    code: 'PRJ-10',
+    code: 'PRJ-16',
     title: 'Autonomous Drone Missions',
     domain: 'robotics',
     domainLabel: 'Autonomy',
@@ -194,7 +290,7 @@ export const LAB_PROJECTS: LabProject[] = [
     link: { label: 'Nectar SDK', href: 'https://black-bee-drones.github.io/nectar-sdk/' }
   },
   {
-    code: 'PRJ-11',
+    code: 'PRJ-17',
     title: 'Self-Righting Robot (RL)',
     domain: 'rl',
     domainLabel: 'Robot Learning',
