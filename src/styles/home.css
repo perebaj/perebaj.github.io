@@ -127,7 +127,8 @@ body {
 .site-links {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  flex-wrap: wrap;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 0.95rem;

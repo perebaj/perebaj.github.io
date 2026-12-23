@@ -1,0 +1,160 @@
+---
+import { TALKS } from '../data/talks';
+import '../styles/lab.css';
+import '../styles/talks.css';
+
+const title = 'Talks — Jonathan (jojo)';
+const description =
+  'Conference talks and presentations on distributed systems, OpenTelemetry, and Go.';
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=2" />
+    <link rel="apple-touch-icon" href="/favicon.png?v=2" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/timeline/fosdem-2027-speaker.jpg', Astro.url)} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="talks-body">
+    <header class="topbar">
+      <a class="brand-mark" href="/">
+        <span class="brand-led" aria-hidden="true"></span>
+        jojo
+      </a>
+
+      <nav class="site-links" aria-label="Primary">
+        <a href="/">Timeline</a>
+        <a href="/lab">Lab</a>
+        <a href="/sources">Sources</a>
+        <a href="/talks" class="is-current" aria-current="page">Talks</a>
+        <a href="https://github.com/perebaj" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/jjneno" target="_blank" rel="noreferrer">LinkedIn</a>
+      </nav>
+    </header>
+
+    <main class="lab-wrap talks-main">
+      <section class="lab-hero">
+        <p class="lab-eyebrow">SPEAKING // CONFERENCES &amp; OPEN KNOWLEDGE</p>
+        <h1>Talks</h1>
+        <p>Conference talks on distributed systems, OpenTelemetry, Go, and open source.</p>
+      </section>
+
+      <section class="talks-list" aria-label="Conference talks">
+        {
+          TALKS.map((talk) => (
+            <article class="talk-banner" id={talk.id}>
+              <div class="talk-banner__accent" aria-hidden="true" />
+              <div class="talk-banner__grid">
+                <div
+                  class={`talk-banner__media ${talk.photos.length > 1 ? 'talk-banner__media--stack' : ''}`}
+                >
+                  {talk.photos.map((photo, idx) => (
+                    <div
+                      class={`talk-banner__photo ${photo.aspect === 'landscape' ? 'talk-banner__photo--landscape' : ''}`}
+                    >
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        class={photo.zoomCrop ? 'is-zoom-crop' : undefined}
+                        loading={idx === 0 ? 'eager' : 'lazy'}
+                      />
+                    </div>
+                  ))}
+                </div>
+
+                <div class="talk-banner__body">
+                  <div class="talk-banner__top">
+                    <div class="talk-banner__badges">
+                      <span class="talk-badge talk-badge--event">{talk.event}</span>
+                      <span
+                        class={`talk-badge ${talk.statusTone === 'teal' ? 'talk-badge--teal' : 'talk-badge--status'}`}
+                      >
+                        {talk.status}
+                      </span>
+                      <span class="talk-banner__sep" aria-hidden="true" />
+                      <span class="talk-banner__track">{talk.track}</span>
+                    </div>
+
+                    <h2 class="talk-banner__title">{talk.title}</h2>
+                    <p class="talk-banner__summary">{talk.summary}</p>
+                  </div>
+
+                  <div class="talk-banner__bottom">
+                    <hr class="talk-banner__rule" />
+
+                    <div class="talk-banner__footer">
+                      <div class="talk-banner__when">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                          <line x1="16" y1="2" x2="16" y2="6" />
+                          <line x1="8" y1="2" x2="8" y2="6" />
+                          <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                        <span>
+                          {talk.date} · {talk.location}
+                        </span>
+                      </div>
+
+                      <div class="talk-banner__tags">
+                        {talk.tags.map((tag) => (
+                          <span class="talk-tag">{tag}</span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Jonathan (jojo) · future seems so good</span>
+        <div class="footer-links">
+          <a href="/">Timeline</a>
+          <a href="/lab">Lab</a>
+          <a href="/sources">Sources</a>
+          <a href="/talks">Talks</a>
+          <a href="https://github.com/perebaj" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://github.com/perebaj/jjhandbook" target="_blank" rel="noreferrer">
+            jjhandbook
+          </a>
+          <a href="https://www.linkedin.com/in/jjneno" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
