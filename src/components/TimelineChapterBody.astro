@@ -1,0 +1,526 @@
+---
+import type { TimelineChapter } from '../data/timeline';
+
+interface Props {
+  chapter: TimelineChapter;
+  ghCells: { col: number; row: number; fill: string; isPeak: boolean }[];
+  ghMonths: string[];
+  inCarousel?: boolean;
+}
+
+const { chapter, ghCells, ghMonths, inCarousel = false } = Astro.props;
+const hasPhotos = Boolean(chapter.photos && chapter.photos.length > 0);
+const multiPhotos = Boolean(chapter.photos && chapter.photos.length > 1);
+---
+
+<div class="chapter__meta">
+  <span class="chapter__period">{chapter.period}</span>
+  {chapter.location && <span class="chapter__location">{chapter.location}</span>}
+</div>
+
+<h3 class="chapter__title">
+  {
+    chapter.id === 'republica' && (
+      <canvas
+        class="plato-bust"
+        data-plato-bust
+        width="48"
+        height="48"
+        aria-hidden="true"
+      />
+    )
+  }
+  {chapter.title}
+</h3>
+
+<div class={`chapter__layout ${hasPhotos ? '' : 'chapter__layout--single'}`}>
+  <div class="chapter__copy">
+    {chapter.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+
+    {
+      chapter.researchTracks && (
+        <div class="subgrid">
+          {chapter.researchTracks.map((track) => (
+            <div
+              class={`subcard ${track.art === 'github' || track.art === 'telemetry-auditor' ? 'subcard--wide' : ''}`}
+            >
+              {track.art === 'telemetry-auditor' ? (
+                <div
+                  class="auditor-stage"
+                  role="img"
+                  aria-label="Big Brother eye scanning live OpenTelemetry traces, metrics, and logs for PII leaks, high cardinality, and orphan spans"
+                >
+                  <canvas
+                    class="auditor-canvas"
+                    data-auditor-art
+                    width="680"
+                    height="240"
+                    aria-hidden="true"
+                  />
+                  <svg class="auditor-labels" viewBox="0 0 680 240" aria-hidden="true">
+                    <g font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700">
+                      <text x="55" y="52" text-anchor="middle" fill="#27C4B8">TRACE</text>
+                      <text x="171" y="67" text-anchor="middle" fill="#EDF2EC">SPAN</text>
+                      <text x="75" y="88" text-anchor="middle" fill="#EDF2EC">LOG</text>
+                      <text x="230" y="99" text-anchor="middle" fill="#EDF2EC">PII LEAK !</text>
+                      <text x="52" y="123" text-anchor="middle" fill="#27C4B8">METRIC</text>
+                      <text x="140" y="123" text-anchor="middle" fill="#EDF2EC">OTLP</text>
+                      <text x="296" y="123" text-anchor="middle" fill="#27C4B8">OK · 1µs</text>
+                      <text x="123" y="159" text-anchor="middle" fill="#071A13">CARDINALITY ↑</text>
+                      <text x="242" y="149" text-anchor="middle" fill="#EDF2EC">SPAN</text>
+                      <text x="61" y="194" text-anchor="middle" fill="#EDF2EC">LOG</text>
+                      <text x="206" y="178" text-anchor="middle" fill="#E84A27">ORPHAN SPAN</text>
+                      <text x="16" y="20" fill="#27C4B8" font-size="9.5">STREAM AUDIT // LIVE OTLP</text>
+                      <text x="664" y="226" text-anchor="end" fill="#F5B700" font-size="9">WATCHING EVERY SPAN, METRIC &amp; LOG</text>
+                    </g>
+                  </svg>
+                </div>
+              ) : track.art === 'github' ? (
+                <div
+                  class="gh-graph"
+                  aria-label="GitHub contribution graph with every day green and one 700-commit peak day"
+                >
+                  <svg viewBox="0 0 680 132" role="img" aria-hidden="true">
+                    <rect x="0" y="0" width="680" height="132" fill="#f6f8fa" />
+                    {ghMonths.map((m, idx) => (
+                      <text
+                        x={36 + idx * 53}
+                        y="24"
+                        fill="#57606a"
+                        font-family="IBM Plex Mono, monospace"
+                        font-size="9"
+                      >
+                        {m}
+                      </text>
+                    ))}
+                    <text x="8" y="51" fill="#57606a" font-family="IBM Plex Mono, monospace" font-size="8.5">Mon</text>
+                    <text x="8" y="75" fill="#57606a" font-family="IBM Plex Mono, monospace" font-size="8.5">Wed</text>
+                    <text x="8" y="99" fill="#57606a" font-family="IBM Plex Mono, monospace" font-size="8.5">Fri</text>
+
+                    {ghCells.map((cell) => {
+                      const cx = 36 + cell.col * 12;
+                      const cy = 32 + cell.row * 12;
+                      return (
+                        <rect
+                          x={cx}
+                          y={cy}
+                          width="9.5"
+                          height="9.5"
+                          rx="2"
+                          fill={cell.fill}
+                          stroke={cell.isPeak ? '#071A13' : 'rgba(27,31,35,0.06)'}
+                          stroke-width={cell.isPeak ? '1.4' : '0.8'}
+                        />
+                      );
+                    })}
+
+                    <text x="536" y="125" fill="#57606a" font-family="IBM Plex Mono, monospace" font-size="8.5">Less</text>
+                    {['#9be9a8', '#40c463', '#30a14e', '#216e39', '#0b3d1e'].map((col, idx) => (
+                      <rect x={562 + idx * 12} y="117" width="9" height="9" rx="2" fill={col} />
+                    ))}
+                    <text x="626" y="125" fill="#57606a" font-family="IBM Plex Mono, monospace" font-size="8.5">More</text>
+                  </svg>
+                </div>
+              ) : (
+                track.art && (
+                  <canvas
+                    class="subcard__art"
+                    data-research-art={track.art}
+                    width="280"
+                    height="112"
+                    aria-hidden="true"
+                  />
+                )
+              )}
+              {track.title && <h4>{track.title}</h4>}
+              {track.description && <p>{track.description}</p>}
+            </div>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      chapter.highlights && (
+        <div class="subgrid">
+          {chapter.highlights.map((item) => (
+            <div class="subcard">
+              <h4>{item.title}</h4>
+              <p>{item.detail}</p>
+            </div>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      chapter.links && (
+        <div class="link-row">
+          {chapter.links.map((link) => (
+            <a
+              class="chapter-link"
+              href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noreferrer' : undefined}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+
+  {
+    hasPhotos && chapter.photos && (
+      <div class={multiPhotos ? 'photo-grid-multi' : 'photo-stack'}>
+        {chapter.photos.map((photo, idx) => {
+          const focalY = photo.focalY ?? 0.5;
+          const isPortrait = photo.aspect === 'portrait';
+          const isContain = photo.fit === 'contain';
+          return (
+            <figure
+              class="dither-figure"
+              data-dither-photo
+              data-stagger={idx}
+              data-focal-y={focalY}
+              data-fit={photo.fit ?? 'cover'}
+              title="Hover or click to toggle original photo"
+            >
+              <div class={`dither-stage ${isPortrait ? 'dither-stage--portrait' : ''}`}>
+                <img
+                  class={`dither-original ${isContain ? 'dither-original--contain' : ''}`}
+                  src={photo.src}
+                  alt={photo.alt}
+                  style={`object-position: 50% ${Math.round(focalY * 100)}%`}
+                  loading={inCarousel ? 'eager' : 'lazy'}
+                />
+                <canvas
+                  class="dither-canvas"
+                  width={isPortrait ? '360' : '400'}
+                  height={isPortrait ? '450' : '300'}
+                  aria-hidden="true"
+                />
+                {photo.bbox && (
+                  <div
+                    class="cv-bbox"
+                    style={`left:${photo.bbox.x}%;top:${photo.bbox.y}%;width:${photo.bbox.w}%;height:${photo.bbox.h}%;`}
+                    aria-hidden="true"
+                  >
+                    <span class="cv-bbox__label">{photo.bbox.label}</span>
+                  </div>
+                )}
+                <span class="dither-badge">BITMAP</span>
+              </div>
+              <figcaption>{photo.caption}</figcaption>
+            </figure>
+          );
+        })}
+      </div>
+    )
+  }
+</div>
+
+{
+  chapter.showNozzleCad && (
+    <div class="pid-showcase" id="boitataPid">
+      <div class="cad-showcase__bar">
+        <span>P&amp;ID // THE SYSTEM (BIG PICTURE) — HYBRID PROPULSION</span>
+        <div class="cad-controls">
+          <button class="chip-btn is-active" type="button" data-pid-mode="fire">
+            1. Fire (Burn)
+          </button>
+          <button class="chip-btn" type="button" data-pid-mode="fill">
+            2. Fill (N₂O)
+          </button>
+          <button class="chip-btn" type="button" data-pid-mode="purge">
+            3. Purge (N₂)
+          </button>
+        </div>
+      </div>
+
+      <div class="pid-stage">
+        <svg
+          class="pid-svg"
+          viewBox="0 0 980 460"
+          role="img"
+          aria-label="Project Boitatá hybrid rocket propulsion P&ID system diagram"
+        >
+          <defs>
+            <marker
+              id="arrow-sol"
+              viewBox="0 0 10 10"
+              refX="8"
+              refY="5"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto-start-reverse"
+            >
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#F5B700" />
+            </marker>
+            <marker
+              id="arrow-muted"
+              viewBox="0 0 10 10"
+              refX="8"
+              refY="5"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto-start-reverse"
+            >
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F7A4C" />
+            </marker>
+          </defs>
+
+          <path class="pid-pipe" data-pipe="n2o-supply" d="M 110 88 C 165 88, 195 96, 232 106" marker-end="url(#arrow-muted)" />
+          <path class="pid-pipe" data-pipe="n2-supply" d="M 110 310 C 175 295, 200 185, 236 132" marker-end="url(#arrow-muted)" />
+          <path class="pid-pipe" data-pipe="supply-hitch" d="M 294 114 L 380 114" marker-end="url(#arrow-muted)" />
+          <path class="pid-pipe" data-pipe="hitch-triple1" d="M 412 138 L 432 204" marker-end="url(#arrow-muted)" />
+          <path class="pid-pipe" data-pipe="triple1-sontank" d="M 404 228 C 330 278, 255 316, 232 346 L 266 346" marker-end="url(#arrow-muted)" />
+          <path class="pid-pipe" data-pipe="triple1-valve" d="M 468 222 L 568 222" marker-end="url(#arrow-muted)" />
+          <path class="pid-pipe" data-pipe="valve-injector" d="M 632 222 L 690 222" marker-end="url(#arrow-muted)" />
+          <path class="pid-pipe" data-pipe="injector-chamber" d="M 792 222 L 832 222" marker-end="url(#arrow-muted)" />
+          <path class="pid-pipe" data-pipe="chamber-sensors" d="M 898 256 L 898 312" marker-end="url(#arrow-muted)" />
+          <path class="pid-pipe" data-pipe="sontank-triple2" d="M 382 346 L 456 346" marker-end="url(#arrow-muted)" />
+          <path class="pid-pipe" data-pipe="triple2-transducer" d="M 488 378 L 488 410" marker-end="url(#arrow-muted)" />
+          <path class="pid-pipe" data-pipe="triple2-purge" d="M 520 346 L 642 362" marker-end="url(#arrow-muted)" />
+          <path class="pid-pipe" data-pipe="purge-atm" d="M 706 364 L 792 382" marker-end="url(#arrow-muted)" />
+
+          <g class="pid-node" data-node="n2o-tank">
+            <path d="M 32 48 Q 71 22 110 48 L 110 162 Q 71 182 32 162 Z" fill="#0C291E" stroke="#27C4B8" stroke-width="2" />
+            <line x1="71" y1="22" x2="71" y2="34" stroke="#27C4B8" stroke-width="2" />
+            <line x1="63" y1="22" x2="79" y2="22" stroke="#27C4B8" stroke-width="2" />
+            <text x="71" y="102" text-anchor="middle" fill="#F5B700" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">N₂O</text>
+            <text x="71" y="122" text-anchor="middle" fill="#EDF2EC" font-family="IBM Plex Mono, monospace" font-size="10">OXIDIZER</text>
+          </g>
+
+          <g class="pid-node" data-node="n2-tank">
+            <path d="M 32 252 Q 71 226 110 252 L 110 366 Q 71 386 32 366 Z" fill="#0C291E" stroke="#27C4B8" stroke-width="2" />
+            <line x1="71" y1="226" x2="71" y2="238" stroke="#27C4B8" stroke-width="2" />
+            <line x1="63" y1="226" x2="79" y2="226" stroke="#27C4B8" stroke-width="2" />
+            <text x="71" y="306" text-anchor="middle" fill="#27C4B8" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">N₂</text>
+            <text x="71" y="326" text-anchor="middle" fill="#EDF2EC" font-family="IBM Plex Mono, monospace" font-size="10">PURGE GAS</text>
+          </g>
+
+          <g class="pid-node" data-node="supply-valve">
+            <polygon points="236,96 264,114 236,132" fill="#0C291E" stroke="#EDF2EC" stroke-width="2" />
+            <polygon points="292,96 264,114 292,132" fill="#0C291E" stroke="#EDF2EC" stroke-width="2" />
+            <line x1="264" y1="114" x2="264" y2="84" stroke="#EDF2EC" stroke-width="2" />
+            <line x1="252" y1="84" x2="276" y2="84" stroke="#EDF2EC" stroke-width="2" />
+            <text x="264" y="72" text-anchor="middle" fill="#EDF2EC" font-family="IBM Plex Mono, monospace" font-size="11">Supply Valve</text>
+          </g>
+
+          <g class="pid-node" data-node="quick-hitch">
+            <rect x="384" y="96" width="54" height="36" fill="#0C291E" stroke="#EDF2EC" stroke-width="2" />
+            <line x1="384" y1="114" x2="438" y2="114" stroke="#F5B700" stroke-width="2" />
+            <line x1="411" y1="96" x2="411" y2="132" stroke="#F5B700" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="411" y="84" text-anchor="middle" fill="#EDF2EC" font-family="IBM Plex Mono, monospace" font-size="11">Quick Hitch</text>
+          </g>
+
+          <g class="pid-node" data-node="triple1">
+            <polygon points="406,204 436,222 406,240" fill="#0C291E" stroke="#EDF2EC" stroke-width="2" />
+            <polygon points="466,204 436,222 466,240" fill="#0C291E" stroke="#EDF2EC" stroke-width="2" />
+            <path d="M 422 198 Q 436 180 450 198 Z" fill="#1F7A4C" stroke="#EDF2EC" stroke-width="1.8" />
+            <line x1="436" y1="222" x2="436" y2="198" stroke="#EDF2EC" stroke-width="2" />
+            <text x="436" y="172" text-anchor="middle" fill="#EDF2EC" font-family="IBM Plex Mono, monospace" font-size="11">Triple Connection</text>
+          </g>
+
+          <g class="pid-node" data-node="main-valve">
+            <polygon points="572,204 600,222 572,240" fill="#0C291E" stroke="#F5B700" stroke-width="2" />
+            <polygon points="628,204 600,222 628,240" fill="#0C291E" stroke="#F5B700" stroke-width="2" />
+            <rect x="588" y="182" width="24" height="16" fill="#E84A27" stroke="#F5B700" stroke-width="1.8" />
+            <line x1="600" y1="222" x2="600" y2="198" stroke="#F5B700" stroke-width="2" />
+            <text x="600" y="172" text-anchor="middle" fill="#F5B700" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">12V Solenoid</text>
+            <text x="600" y="256" text-anchor="middle" fill="#27C4B8" font-family="IBM Plex Mono, monospace" font-size="9">ELECTRONICS CTRL</text>
+          </g>
+
+          <g class="pid-node" data-node="injector">
+            <rect x="694" y="196" width="96" height="52" rx="4" fill="#0C291E" stroke="#27C4B8" stroke-width="2" />
+            <text x="742" y="219" text-anchor="middle" fill="#EDF2EC" font-family="Chakra Petch, sans-serif" font-size="13" font-weight="700">Vortical</text>
+            <text x="742" y="236" text-anchor="middle" fill="#27C4B8" font-family="IBM Plex Mono, monospace" font-size="10">Injector</text>
+          </g>
+
+          <g class="pid-node" data-node="chamber">
+            <rect x="836" y="190" width="124" height="64" rx="4" fill="#0C291E" stroke="#E84A27" stroke-width="2" />
+            <text x="898" y="217" text-anchor="middle" fill="#F5B700" font-family="Chakra Petch, sans-serif" font-size="13" font-weight="700">Combustion</text>
+            <text x="898" y="235" text-anchor="middle" fill="#EDF2EC" font-family="IBM Plex Mono, monospace" font-size="10">Chamber + Nozzle</text>
+          </g>
+
+          <g class="pid-node" data-node="chamber-sensors">
+            <rect x="836" y="316" width="124" height="56" rx="4" fill="#0C291E" stroke="#1F7A4C" stroke-width="2" />
+            <text x="898" y="340" text-anchor="middle" fill="#27C4B8" font-family="IBM Plex Mono, monospace" font-size="11">Thermocouple</text>
+            <text x="898" y="357" text-anchor="middle" fill="#EDF2EC" font-family="IBM Plex Mono, monospace" font-size="10">+ Transducer</text>
+          </g>
+
+          <g class="pid-node" data-node="son-tank">
+            <rect x="268" y="322" width="114" height="48" rx="4" fill="#0C291E" stroke="#F5B700" stroke-width="2" />
+            <text x="325" y="344" text-anchor="middle" fill="#F5B700" font-family="Chakra Petch, sans-serif" font-size="13" font-weight="700">Son Tank</text>
+            <text x="325" y="359" text-anchor="middle" fill="#EDF2EC" font-family="IBM Plex Mono, monospace" font-size="9">ONBOARD RUN TANK</text>
+          </g>
+
+          <g class="pid-node" data-node="triple2">
+            <polygon points="458,328 488,346 458,364" fill="#0C291E" stroke="#EDF2EC" stroke-width="2" />
+            <polygon points="518,328 488,346 518,364" fill="#0C291E" stroke="#EDF2EC" stroke-width="2" />
+            <path d="M 474 322 Q 488 304 502 322 Z" fill="#1F7A4C" stroke="#EDF2EC" stroke-width="1.8" />
+            <line x1="488" y1="346" x2="488" y2="322" stroke="#EDF2EC" stroke-width="2" />
+            <text x="488" y="298" text-anchor="middle" fill="#EDF2EC" font-family="IBM Plex Mono, monospace" font-size="11">Triple Connection</text>
+          </g>
+
+          <g class="pid-node" data-node="transducer">
+            <rect x="434" y="414" width="108" height="32" rx="3" fill="#0C291E" stroke="#27C4B8" stroke-width="1.8" />
+            <text x="488" y="434" text-anchor="middle" fill="#27C4B8" font-family="IBM Plex Mono, monospace" font-size="11">Transducer</text>
+          </g>
+
+          <g class="pid-node" data-node="purge-valve">
+            <polygon points="646,346 674,364 646,382" fill="#0C291E" stroke="#27C4B8" stroke-width="2" />
+            <polygon points="702,346 674,364 702,382" fill="#0C291E" stroke="#27C4B8" stroke-width="2" />
+            <line x1="674" y1="364" x2="674" y2="334" stroke="#27C4B8" stroke-width="2" />
+            <line x1="662" y1="334" x2="686" y2="334" stroke="#27C4B8" stroke-width="2" />
+            <text x="674" y="324" text-anchor="middle" fill="#27C4B8" font-family="IBM Plex Mono, monospace" font-size="11">Purge Valve</text>
+          </g>
+
+          <g class="pid-node" data-node="atmosphere">
+            <text x="802" y="388" fill="#EDF2EC" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">ATMOSPHERE</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="pid-caption-bar">
+        <span id="pidStatusText">
+          <strong>FIRE MODE:</strong> Onboard run tank feeds N₂O through the 12V solenoid valve and vortical injector into the combustion chamber, monitored by thermocouple &amp; pressure transducers.
+        </span>
+      </div>
+    </div>
+  )
+}
+
+{
+  chapter.showNozzleCad && (
+    <div class="cad-showcase">
+      <div class="cad-showcase__bar">
+        <span>CAD // DE LAVAL GRAPHITE NOZZLE — 360° TURNTABLE</span>
+        <div class="cad-controls">
+          <button class="chip-btn is-active" type="button" id="cadCutawayBtn">
+            Cutaway: ON
+          </button>
+          <button class="chip-btn is-active" type="button" id="cadSpinBtn">
+            360° Spin: ON
+          </button>
+        </div>
+      </div>
+      <div class="cad-grid cad-grid--two">
+        <div class="cad-viewport">
+          <canvas id="nozzleCadCanvas" class="cad-canvas" width="460" height="310" />
+          <div class="cad-hud">
+            <span id="cadAngleHud">ROT: 0°</span>
+            <span>DRAG TO ORBIT · GRAPHITE C-D</span>
+          </div>
+        </div>
+
+        <div class="cad-panel cad-panel--right">
+          <div class="eq-block">
+            <p class="eq-block__label">Material Selection · Bench Tested</p>
+            <p class="eq-block__math">Isostatic Graphite (~3,900 K)</p>
+            <p class="eq-block__note">
+              Chosen directly from hot-fire tests — handles extreme chamber heat without eroding at
+              the throat.
+            </p>
+          </div>
+
+          <div class="eq-block eq-block--coral">
+            <p class="eq-block__label">Heat Limit Comparison</p>
+            <div class="heat-bars">
+              <div class="heat-row">
+                <span class="heat-row__name">Aluminum</span>
+                <div class="heat-row__track">
+                  <div class="heat-row__fill heat-row__fill--al" style="width: 24%" />
+                </div>
+                <span class="heat-row__val">~930 K</span>
+              </div>
+              <div class="heat-row">
+                <span class="heat-row__name">Steel</span>
+                <div class="heat-row__track">
+                  <div class="heat-row__fill heat-row__fill--st" style="width: 44%" />
+                </div>
+                <span class="heat-row__val">~1,700 K</span>
+              </div>
+              <div class="heat-row heat-row--winner">
+                <span class="heat-row__name">Graphite</span>
+                <div class="heat-row__track">
+                  <div class="heat-row__fill heat-row__fill--gr" style="width: 100%" />
+                </div>
+                <span class="heat-row__val">~3,900 K ✓</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="eq-block eq-block--teal">
+            <p class="eq-block__label">Why It Won Our Tests</p>
+            <p class="eq-block__note">
+              The narrow throat takes the peak thermal load. Holding its geometry intact keeps
+              hybrid motor thrust steady across the burn.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+{
+  chapter.vorticalMedia && chapter.vorticalMedia.length > 0 && (
+    <div class="video-reel">
+      <div class="video-reel__head">
+        <h4>Vortical Flow &amp; Hybrid Combustion</h4>
+        <span class="video-reel__hint">
+          oxidizer vortex injection &amp; single-perforated grain burn
+        </span>
+      </div>
+      <div class="vortical-grid">
+        {chapter.vorticalMedia.map((item) => (
+          <figure class="vortical-card">
+            <div class="video-card__bar">
+              <span>{item.label}</span>
+              <span class="video-card__dot" aria-hidden="true" />
+            </div>
+            <img src={item.src} alt={item.caption} loading="lazy" />
+            <figcaption>{item.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+{
+  chapter.videos && chapter.videos.length > 0 && (
+    <div class="video-reel">
+      <div class="video-reel__head">
+        <h4>Bench &amp; Lab Clips</h4>
+        <span class="video-reel__hint">
+          {chapter.videos.length} silent loops · hover or tap controls to pause
+        </span>
+      </div>
+      <div class="video-grid">
+        {chapter.videos.map((video) => (
+          <figure class="video-card">
+            <div class="video-card__bar">
+              <span>{video.label}</span>
+              <span class="video-card__dot" aria-hidden="true" />
+            </div>
+            <video
+              src={video.src}
+              muted
+              autoplay={!inCarousel}
+              loop
+              controls
+              preload="metadata"
+              playsinline
+              data-carousel-video={inCarousel ? 'true' : undefined}
+            />
+            <figcaption>{video.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  )
+}
