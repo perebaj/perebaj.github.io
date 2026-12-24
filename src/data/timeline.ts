@@ -256,7 +256,7 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
     tags: ['Databases', 'Distributed Systems', 'Master’s'],
     paragraphs: [
       'Entered the Master’s program in Computer Engineering at USP (University of São Paulo, São Carlos) — Latin America’s flagship public university and one of the top institutions in the world for scientific research and development — to go deeper into databases and distributed systems.',
-      'Beyond coursework and research, I jumped into USP’s extension programs — joining NEU (USP’s Entrepreneurship Center), where I got a project approved and ran it with real customers, and TOPUS, the university’s robotics and aerospace engineering group (detailed below).'
+      'Beyond coursework and research, I jumped into USP’s extension programs — joining NEU (USP’s Entrepreneurship Center), where I got a project approved and ran it with real customers, and TOPUS, the university’s robotics and aerospace engineering group (next tab).'
     ],
     links: [
       {
@@ -449,4 +449,54 @@ export const TIMELINE_CHAPTERS: TimelineChapter[] = [
     ],
     featuredDark: true
   }
+];
+
+export type TimelineEntry =
+  | {
+      kind: 'single';
+      chapter: TimelineChapter;
+    }
+  | {
+      kind: 'group';
+      id: string;
+      period: string;
+      label: string;
+      chapters: TimelineChapter[];
+    };
+
+const chapterById = new Map(TIMELINE_CHAPTERS.map((chapter) => [chapter.id, chapter]));
+
+function requireChapter(id: string): TimelineChapter {
+  const chapter = chapterById.get(id);
+  if (!chapter) throw new Error(`Missing timeline chapter: ${id}`);
+  return chapter;
+}
+
+export const TIMELINE_ENTRIES: TimelineEntry[] = [
+  { kind: 'single', chapter: requireChapter('computer-store') },
+  { kind: 'single', chapter: requireChapter('high-school') },
+  {
+    kind: 'group',
+    id: 'era-2018-2023',
+    period: '2018 – 2023',
+    label: 'São Carlos · Undergrad, Student House & Birdie',
+    chapters: [
+      requireChapter('ufscar'),
+      requireChapter('republica'),
+      requireChapter('birdie')
+    ]
+  },
+  {
+    kind: 'group',
+    id: 'era-2024-2025',
+    period: '2024 – 2025',
+    label: 'Master’s, Hybrid Rocketry & Open Source',
+    chapters: [
+      requireChapter('usp-masters'),
+      requireChapter('topus-boitata'),
+      requireChapter('linux-foundation')
+    ]
+  },
+  { kind: 'single', chapter: requireChapter('ollygarden') },
+  { kind: 'single', chapter: requireChapter('hardware-2027') }
 ];
