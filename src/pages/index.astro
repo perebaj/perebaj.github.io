@@ -5,7 +5,7 @@ import '../styles/home.css';
 
 const title = 'Jonathan (jojo) — future seems so good';
 const description =
-  'Distributed systems engineer today, heading back to the hardware & robotics bench in 2027. Projects, stories, and notes.';
+  'End-to-end software and hardware developer focused on creative collaboration, knowledge sharing, and continuous learning.';
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 // Realistic 52-week GitHub contribution graph data (every day filled + 700-commit peak day)
@@ -92,9 +92,14 @@ for (let c = 0; c < GH_COLS; c++) {
         <div>
           <h1>future seems so good</h1>
           <p class="hero-sub">
-            I’m Jonathan (jojo). I started soldering burned-out power supplies at 13, spent the last
-            years building distributed systems in Go, and in 2027 I’m heading back to the
-            hardware & robotics bench.
+            I’m Jonathan (jojo) — a passionate and enthusiastic individual seeking opportunities in
+            end-to-end software/hardware development, embracing all areas of technology and enjoying
+            the challenges they bring.
+          </p>
+          <p class="hero-sub hero-sub--last">
+            I value creative collaboration, knowledge sharing, and finding projects aligned with my
+            interests. I am looking to continuously learn, grow, and work in an environment that
+            fosters freedom, creativity, and supportive teamwork.
           </p>
           <div class="hero-actions">
             <a class="btn" href="#timeline">Explore the timeline</a>
@@ -109,14 +114,6 @@ for (let c = 0; c < GH_COLS; c++) {
 
     <main class="timeline-section" id="timeline">
       <div class="wrap">
-        <div class="timeline-intro">
-          <p>
-            Scroll through the chapters below — parallel chapters from the same era are grouped
-            into switchable carousels. Every photo breathes automatically through the Amazon-98
-            color bitmap; hover or tap any photo to bring the original memory into sharp focus.
-          </p>
-        </div>
-
         <div class="timeline-list">
           {
             TIMELINE_ENTRIES.map((entry) => {
